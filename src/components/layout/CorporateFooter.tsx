@@ -37,7 +37,7 @@ const FOOTER_SECTIONS: FooterSection[] = [
   {
     title: "Sản phẩm",
     links: [
-      { label: "Bảng giá thiết kế", href: "/?service=website#solutions" },
+      { label: "Bảng giá thiết kế", to: "/app/webdesign" },
       { label: "FoHRM (Quản trị Nhân sự)", to: "/app/fohrm" },
       {
         label: "Troo.vn (Tìm & Quản lý Trọ)",

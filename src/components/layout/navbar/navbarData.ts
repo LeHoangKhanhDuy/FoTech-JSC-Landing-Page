@@ -39,7 +39,7 @@ export const FOTECH_NAVBAR_CONFIG: NavbarPageConfig = {
   homePath: "/",
   navLinks: [
     { label: "Về chúng tôi", href: "/#why-trust" },
-    { label: "Bảng giá thiết kế", href: "/?service=website#solutions" },
+    { label: "Thiết kế website", href: "/app/webdesign" },
     { label: "Liên hệ", href: "/#contact" },
   ],
   showProducts: true,
@@ -53,6 +53,25 @@ export const FOTECH_NAVBAR_CONFIG: NavbarPageConfig = {
 };
 
 const PRODUCT_NAVBAR_CONFIGS: Record<string, NavbarPageConfig> = {
+  "/app/webdesign": {
+    brandName: "FoTech",
+    tagline: "Thiết kế website chuyên nghiệp",
+    homePath: "/",
+    navLinks: [
+      { label: "Về chúng tôi", href: "/app/webdesign#about" },
+      { label: "Thiết kế website", href: "/app/webdesign" },
+      { label: "Liên hệ", href: "/app/webdesign#contact" },
+    ],
+    showProducts: true,
+    ctaLabel: "Nhận tư vấn miễn phí",
+    accentTextClass: "text-blue-600",
+    accentHex: "#2563EB",
+    accentHoverHex: "#1D4ED8",
+    accentSoftHex: "rgba(37, 99, 235, 0.18)",
+    ctaClass: "bg-blue-600 hover:bg-blue-500 shadow-blue-600/30",
+    navLinkClass: "text-sm font-semibold transition-colors text-slate-700 hover:text-blue-600 dark:text-slate-200 dark:hover:text-white",
+    productId: "website",
+  },
   "/app/fohrm": {
     brandName: "FoHRM",
     tagline: "Quản trị Nhân sự AI",

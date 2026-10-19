@@ -21,6 +21,7 @@ function RouteFavicon() {
 const CorporateHomePage = lazy(() => import('@/pages/CorporateHomePage'));
 const FoHRMHomePage = lazy(() => import('@/pages/FoHRMHomePage'));
 const FoMedHomePage = lazy(() => import('@/pages/FoMedHomePage'));
+const WebDesignHomePage = lazy(() => import('@/pages/WebDesignHomePage'));
 
 export default function AppRoutes() {
   return (
@@ -32,6 +33,8 @@ export default function AppRoutes() {
           <Route path="/" element={<CorporateHomePage />} />
           <Route path="/app/fohrm" element={<FoHRMHomePage />} />
           <Route path="/app/fomed" element={<FoMedHomePage />} />
+          <Route path="/app/webdesign" element={<WebDesignHomePage />} />
+          <Route path="/webdesign" element={<Navigate to="/app/webdesign" replace />} />
           <Route path="/fohrm" element={<Navigate to="/app/fohrm" replace />} />
         </Routes>
       </Suspense>
