@@ -6,6 +6,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const isFoHRM = location.pathname.startsWith('/app/fohrm');
   const isFoMed = location.pathname.startsWith('/app/fomed');
+  const isLightOnly = isFoMed || /^\/(?:app\/)?webdesign\/?$/i.test(location.pathname);
   const [fotechTheme, setFoTechTheme] = useState<Theme>(() => {
     if (typeof window !== 'undefined') {
       const stored =
@@ -25,7 +26,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const theme = isFoHRM ? fohrmTheme : isFoMed ? 'light' : fotechTheme;
+  const theme = isFoHRM ? fohrmTheme : isLightOnly ? 'light' : fotechTheme;
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -37,38 +38,38 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
     root.style.colorScheme = theme;
 
-    if (!isFoHRM && !isFoMed) {
+    if (!isFoHRM && !isLightOnly) {
       localStorage.setItem('fotech-theme', theme);
       localStorage.setItem('fotalent-theme', theme);
     }
-  }, [theme, isFoHRM, isFoMed]);
+  }, [theme, isFoHRM, isFoMed, isLightOnly]);
 
   const toggleTheme = useCallback(() => {
     if (isFoHRM) {
       setFoHRMTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-    } else if (isFoMed) {
+    } else if (isLightOnly) {
       return;
     } else {
       setFoTechTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
     }
-  }, [isFoHRM, isFoMed]);
+  }, [isFoHRM, isLightOnly]);
 
   const setTheme = useCallback(
     (newTheme: Theme) => {
       if (isFoHRM) {
         setFoHRMTheme(newTheme);
-      } else if (isFoMed) {
+      } else if (isLightOnly) {
         return;
       } else {
         setFoTechTheme(newTheme);
       }
     },
-    [isFoHRM, isFoMed]
+    [isFoHRM, isLightOnly]
   );
 
   const contextValue = useMemo(
-    () => ({ theme, toggleTheme, setTheme }),
-    [theme, toggleTheme, setTheme]
+    () => ({ theme, isLightOnly, toggleTheme, setTheme }),
+    [theme, isLightOnly, toggleTheme, setTheme]
   );
 
   return (
