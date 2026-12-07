@@ -13,30 +13,30 @@ export function TimelineVisualCard({
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
       onClick={onActionClick}
-      className={`group relative overflow-hidden rounded-3xl transition-all duration-500 cursor-pointer ${
-        isActive
-          ? 'shadow-[0_0_40px_-5px_rgba(37,99,235,0.4)] dark:shadow-[0_0_45px_-5px_rgba(0,50,139)] scale-[1.02]'
-          : 'shadow-md hover:shadow-xl'
+      className={`group relative mx-auto w-full max-w-[540px] md:max-w-none transition-all duration-500 cursor-pointer select-none ${
+        isActive ? 'scale-[1.02]' : 'hover:scale-[1.01]'
       }`}
     >
-      {isActive && (
-        <div
-          aria-hidden="true"
-          className="absolute -top-16 -right-16 h-48 w-48 rounded-full bg-gradient-to-br from-blue-500/30 to-cyan-500/30 blur-2xl pointer-events-none animate-pulse"
-        />
-      )}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-6 -z-10 rounded-3xl transition-opacity duration-500 blur-2xl ${
+          isActive
+            ? 'opacity-100 bg-blue-500/20 dark:bg-blue-500/35'
+            : 'opacity-0 group-hover:opacity-70 bg-blue-500/10 dark:bg-blue-500/20'
+        }`}
+      />
 
-      <div className="relative overflow-hidden rounded-3xl aspect-[1391/1131] flex items-center justify-center">
+      <div className="relative flex w-full items-center justify-center">
         <img
           src={step.image}
           alt={step.imageAlt || step.title}
           loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-        />
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          decoding="async"
+          className={`w-full h-auto object-contain transition-all duration-500 ease-out group-hover:scale-[1.02] ${
+            isActive
+              ? 'drop-shadow-[0_18px_34px_rgba(37,99,235,0.22)] dark:drop-shadow-[0_20px_40px_rgba(37,99,235,0.45)]'
+              : 'drop-shadow-[0_10px_24px_rgba(15,23,42,0.08)] dark:drop-shadow-[0_12px_28px_rgba(2,8,23,0.7)]'
+          }`}
         />
       </div>
     </motion.div>

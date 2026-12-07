@@ -1,6 +1,6 @@
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ALLOWED_INTENTS = new Set(["demo", "trial", "consulting"]);
-const DEFAULT_CONTACT_EMAIL = "lhkhanhduy.dev@gmail.com";
+const DEFAULT_CONTACT_EMAIL = "contact@fotech.solutions";
 
 function getServerEnv(name) {
   const runtime = globalThis;
@@ -32,7 +32,7 @@ export default async function handleContactRequest(request, response) {
 
   const apiKey = getServerEnv("RESEND_API_KEY");
   const from = getServerEnv("RESEND_FROM_EMAIL");
-  const to = getServerEnv("CONTACT_TO_EMAIL") || DEFAULT_CONTACT_EMAIL;
+  const to = DEFAULT_CONTACT_EMAIL;
   if (!apiKey || !from) {
     return response.status(503).json({
       error: `Hệ thống nhận đăng ký chưa được cấu hình. Vui lòng liên hệ ${DEFAULT_CONTACT_EMAIL}.`,
@@ -137,7 +137,10 @@ export default async function handleContactRequest(request, response) {
       });
     }
 
-    return response.status(200).json({ ok: true });
+    const mailData = await mailResponse.json().catch(() => null);
+    console.info("Resend sent contact email:", { id: mailData?.id, from, to });
+
+    return response.status(200).json({ ok: true, id: mailData?.id });
   } catch (error) {
     console.error("Unable to send contact submission", error);
     return response.status(502).json({
