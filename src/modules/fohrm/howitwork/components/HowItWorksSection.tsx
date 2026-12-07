@@ -13,7 +13,7 @@ export function HowItWorksSection({ className = '' }: HowItWorksSectionProps) {
   return (
     <section
       id="features"
-      className={`relative py-24 bg-white dark:bg-[#020817] overflow-hidden ${className}`}
+      className={`relative py-16 sm:py-20 lg:py-24 bg-white dark:bg-[#020817] overflow-hidden transition-colors duration-300 ${className}`}
     >
       <div
         aria-hidden="true"
