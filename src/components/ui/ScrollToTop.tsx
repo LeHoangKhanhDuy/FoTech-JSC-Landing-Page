@@ -101,7 +101,7 @@ export default function ScrollToTop() {
         </button>
       </div>
 
-      {pageConfig.productId !== 'fomed' && <ThemeToggle />}
+      <ThemeToggle />
     </div>
   );
 }

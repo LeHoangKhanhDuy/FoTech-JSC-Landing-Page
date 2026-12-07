@@ -5,9 +5,10 @@ import { getNavbarPageConfig } from '@/components/layout/navbar/navbarData';
 import type { CSSProperties } from 'react';
 
 export default function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, isLightOnly, toggleTheme } = useTheme();
   const { pathname } = useLocation();
   const pageConfig = getNavbarPageConfig(pathname);
+  if (isLightOnly) return null;
   const accentStyle = {
     '--brand-accent': pageConfig.accentHex,
     '--brand-accent-hover': pageConfig.accentHoverHex,
