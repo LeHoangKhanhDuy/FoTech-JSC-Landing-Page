@@ -9,7 +9,7 @@ export function WebDesignBenefits() {
     <section id="benefits" className="relative bg-white px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-[1320px]">
         <SectionHeading
-          eyebrow="Vì sao nên chọn FoTech"
+          eyebrow="Vì sao nên chọn FoTech Solutions"
           title="Không chỉ là một website, mà là giải pháp phù hợp với doanh nghiệp của bạn"
           description="Chúng tôi tập trung vào hiệu quả thực tế, giao diện đẹp, dễ quản trị và phù hợp với nhu cầu riêng của từng doanh nghiệp"
         />

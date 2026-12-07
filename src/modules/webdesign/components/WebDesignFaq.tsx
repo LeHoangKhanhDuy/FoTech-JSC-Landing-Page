@@ -60,7 +60,7 @@ export function WebDesignFaq({ onConsult }: WebDesignFaqProps) {
             </div>
 
             <h3 className="relative z-10 mt-5 text-xl font-black text-slate-900">Bạn cần trao đổi thêm?</h3>
-            <p className="relative z-10 mt-2 max-w-sm text-sm leading-6 text-slate-600">Đội ngũ FoTech sẵn sàng lắng nghe nhu cầu và tư vấn hướng triển khai phù hợp.</p>
+            <p className="relative z-10 mt-2 max-w-sm text-sm leading-6 text-slate-600">Đội ngũ FoTech Solutions sẵn sàng lắng nghe nhu cầu và tư vấn hướng triển khai phù hợp.</p>
             <button type="button" onClick={onConsult} className="relative z-10 mt-5 inline-flex w-fit items-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-700">Liên hệ tư vấn <span aria-hidden="true">→</span></button>
           </aside>
         </div>

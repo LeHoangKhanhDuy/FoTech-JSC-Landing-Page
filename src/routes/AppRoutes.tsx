@@ -11,8 +11,8 @@ function RouteFavicon() {
     if (!favicon) return;
 
     const isFoMedPage = pathname === '/app/fomed' || pathname.startsWith('/app/fomed/');
-    favicon.href = isFoMedPage ? FoMedLogo : '/favicon.ico?v=2';
-    favicon.type = isFoMedPage ? 'image/png' : 'image/x-icon';
+    favicon.href = isFoMedPage ? FoMedLogo : '/FINA_Logo.png';
+    favicon.type = 'image/png';
   }, [pathname]);
 
   return null;

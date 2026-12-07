@@ -148,7 +148,7 @@ export default function CorporateFooter() {
 
           <div className="mt-12 sm:mt-16 overflow-hidden h-[10.5vw] sm:h-[11.5vw] flex items-start justify-center select-none pointer-events-none -mb-px">
             <span
-              className="block text-[14vw] sm:text-[15vw] font-black uppercase tracking-[0.14em] text-center leading-none text-transparent opacity-40"
+              className="block whitespace-nowrap text-[14vw] sm:text-[15vw] font-black uppercase tracking-[0.14em] text-center leading-none text-transparent opacity-40"
               style={{
                 WebkitTextStroke: "2px rgba(255, 255, 255, 0.5)",
                 backgroundImage:
@@ -156,12 +156,12 @@ export default function CorporateFooter() {
                 WebkitBackgroundClip: "text",
               }}
             >
-              FOTECH
+              FoTech
             </span>
           </div>
 
           <div className="flex flex-col items-center justify-between gap-4 border-t border-white/20 py-6 text-xs text-blue-100/90 sm:flex-row">
-            <p>© {new Date().getFullYear()} FoTech Solutions. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} FoTech. All rights reserved.</p>
 
             <div className="flex items-center gap-6 font-medium text-blue-100/90">
               {["Bảo mật", "Điều khoản dịch vụ", "Chính sách bảo mật"].map(

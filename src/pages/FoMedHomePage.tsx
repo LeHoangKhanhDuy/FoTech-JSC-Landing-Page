@@ -29,7 +29,7 @@ const foMedSchema = {
         {
           "@type": "ListItem",
           position: 1,
-          name: "FoTech",
+          name: "FoTech Solutions",
           item: "https://www.fotech.solutions/",
         },
         {

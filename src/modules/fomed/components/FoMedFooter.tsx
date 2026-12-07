@@ -56,17 +56,17 @@ export function FoMedFooter() {
               <img src={FoMedLogo} alt="" className="h-12 w-12 rounded-xl object-contain" />
               <span className="leading-tight">
                 <span className="block text-2xl font-extrabold">FoMed</span>
-                <span className="block text-sm text-white/70">Product by FoTech</span>
+                <span className="block text-sm text-white/70">Product by FoTech Solutions</span>
               </span>
             </a>
             <p className="mt-4 max-w-sm text-sm leading-6 text-justify text-white/75">
               Giải pháp quản lý phòng khám hiện đại, giúp tối ưu quy trình vận hành, nâng cao chất lượng dịch vụ y tế và trải nghiệm bệnh nhân.
             </p>
             <div className="mt-4 flex items-center gap-2.5">
-              <a href="https://www.facebook.com/fotechvn" target="_blank" rel="noreferrer" aria-label="Facebook FoTech" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-[#10B981]">
+              <a href="https://www.facebook.com/fotechvn" target="_blank" rel="noreferrer" aria-label="Facebook FoTech Solutions" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-[#10B981]">
                 <Facebook className="h-4 w-4" aria-hidden="true" />
               </a>
-              <a href="https://www.linkedin.com/company/fotech-solutions/" target="_blank" rel="noreferrer" aria-label="LinkedIn FoTech" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-[#10B981]">
+              <a href="https://www.linkedin.com/company/fotech-solutions/" target="_blank" rel="noreferrer" aria-label="LinkedIn FoTech Solutions" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-[#10B981]">
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>

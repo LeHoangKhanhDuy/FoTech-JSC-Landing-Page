@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, PlayCircle } from "lucide-react";
 import heroDevices from "@/assets/webdesign/webdesign-hero-devices.webp";
 
 interface WebDesignHeroProps {
@@ -42,7 +42,7 @@ export function WebDesignHero({ onConsult }: WebDesignHeroProps) {
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
             Thiết kế website theo yêu cầu, giao diện hiện đại và dễ quản trị.<br />
-            FoTech đồng hành từ ý tưởng đến khi website sẵn sàng hoạt động.
+            FoTech Solutions đồng hành từ ý tưởng đến khi website sẵn sàng hoạt động.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -54,13 +54,13 @@ export function WebDesignHero({ onConsult }: WebDesignHeroProps) {
               Nhận tư vấn miễn phí{" "}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
-            {/* <a
+            <a
               href="#projects"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-blue-200 bg-white/80 px-5 py-3 text-sm font-bold text-blue-700 transition hover:border-blue-400 hover:bg-white"
             >
               <PlayCircle className="h-4 w-4" aria-hidden="true" /> Xem mẫu giao
               diện
-            </a> */}
+            </a>
           </div>
         </motion.div>
 
@@ -76,7 +76,7 @@ export function WebDesignHero({ onConsult }: WebDesignHeroProps) {
           />
           <img
             src={heroDevices}
-            alt="Minh họa giao diện website FoTech trên màn hình máy tính, laptop và điện thoại"
+            alt="Minh họa giao diện website FoTech Solutions trên màn hình máy tính, laptop và điện thoại"
             className="relative z-10 block h-auto w-full object-contain drop-shadow-[0_28px_48px_rgba(37,99,235,0.15)]"
             fetchPriority="high"
             decoding="async"

@@ -34,7 +34,7 @@ export interface NavbarPageConfig {
 }
 
 export const FOTECH_NAVBAR_CONFIG: NavbarPageConfig = {
-  brandName: "FoTech",
+  brandName: "FoTech Solutions",
   tagline: "Enterprise Ecosystem",
   homePath: "/",
   navLinks: [
@@ -54,7 +54,7 @@ export const FOTECH_NAVBAR_CONFIG: NavbarPageConfig = {
 
 const PRODUCT_NAVBAR_CONFIGS: Record<string, NavbarPageConfig> = {
   "/app/webdesign": {
-    brandName: "FoTech",
+    brandName: "FoTech Solutions",
     tagline: "Thiết kế website chuyên nghiệp",
     homePath: "/",
     navLinks: [

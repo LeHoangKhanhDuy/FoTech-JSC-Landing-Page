@@ -7,10 +7,7 @@ import shieldIcon from "@/assets/webdesign/webdesign-icon-shield.webp";
 import databaseIcon from "@/assets/webdesign/webdesign-icon-database.webp";
 import ideaIcon from "@/assets/webdesign/webdesign-icon-idea.webp";
 import codeArt from "@/assets/webdesign/webdesign-art-code.webp";
-import dashboardArt from "@/assets/webdesign/webdesign-art-dashboard.webp";
-import growthArt from "@/assets/webdesign/webdesign-art-growth.webp";
 import checklistArt from "@/assets/webdesign/webdesign-art-checklist.webp";
-import supportArt from "@/assets/webdesign/webdesign-art-support.webp";
 
 export const webDesignBenefits = [
   {
@@ -70,35 +67,22 @@ export const webDesignSteps = [
   },
 ];
 
+const previewRoot = "../../../../demo/fotech-demo-main";
+const previews = import.meta.glob<string>("../../../../demo/fotech-demo-main/*-landing/demo/desktop.jpg", {
+  eager: true, import: "default",
+});
+
 export const webDesignProjects = [
-  {
-    title: "Website doanh nghiệp",
-    category: "Giới thiệu · Dịch vụ · Tư vấn",
-    description: "Concept giao diện cho doanh nghiệp cần giới thiệu thương hiệu và dịch vụ.",
-    image: dashboardArt,
-    imageAlt: "Minh họa concept website doanh nghiệp",
-    theme: "from-blue-100 via-sky-50 to-indigo-100",
-    tag: "CONCEPT 01",
-  },
-  {
-    title: "Website bán hàng",
-    category: "Thương mại điện tử · Sản phẩm",
-    description: "Concept cửa hàng trực tuyến với danh mục và hành trình mua hàng rõ ràng.",
-    image: growthArt,
-    imageAlt: "Minh họa concept website bán hàng",
-    theme: "from-orange-100 via-amber-50 to-rose-100",
-    tag: "CONCEPT 02",
-  },
-  {
-    title: "Website dịch vụ",
-    category: "Y tế · Đặt lịch · Quản lý",
-    description: "Concept website dịch vụ tập trung vào thông tin và thao tác đặt lịch.",
-    image: supportArt,
-    imageAlt: "Minh họa concept website dịch vụ",
-    theme: "from-teal-100 via-cyan-50 to-blue-100",
-    tag: "CONCEPT 03",
-  },
-];
+  { slug: "tech-company-landing", title: "FoTech Solutions", category: "Doanh nghiệp công nghệ", description: "Khám phá dịch vụ phần mềm, quy trình triển khai và biểu mẫu tư vấn." },
+  { slug: "cafe-restaurant-landing", title: "Hiên Nhà", category: "Cà phê và nhà hàng", description: "Xem thực đơn theo nhóm món và thử chọn thời gian đặt bàn." },
+  { slug: "dental-clinic-landing", title: "Nha khoa An Nhiên", category: "Phòng khám nha khoa", description: "Tìm hiểu dịch vụ, xem bảng giá và trải nghiệm đặt lịch khám." },
+  { slug: "spa-landing", title: "Mộc An Spa", category: "Spa và chăm sóc sắc đẹp", description: "Khám phá các liệu trình, xem giá và chọn lịch chăm sóc." },
+  { slug: "bus-company-landing", title: "Nhà xe An Phát", category: "Vận tải hành khách", description: "Tra cứu tuyến xe, xem giờ khởi hành và thử đặt chỗ." },
+].map(project => ({
+  ...project,
+  image: previews[`${previewRoot}/${project.slug}/demo/desktop.jpg`],
+  href: `/demos/${project.slug}/`,
+}));
 
 export const webDesignTypes = [
   { title: "Website doanh nghiệp", description: "Giới thiệu công ty, sản phẩm và dịch vụ.", image: screenIcon, alt: "Website doanh nghiệp" },
@@ -112,7 +96,7 @@ export const webDesignTypes = [
 export const webDesignFaqs = [
   {
     question: "Thời gian hoàn thành website là bao lâu?",
-    answer: "Thời gian tùy thuộc vào số lượng trang, tính năng và mức độ sẵn sàng của nội dung. FoTech sẽ thống nhất mốc triển khai sau khi trao đổi yêu cầu.",
+    answer: "Thời gian tùy thuộc vào số lượng trang, tính năng và mức độ sẵn sàng của nội dung. FoTech Solutions sẽ thống nhất mốc triển khai sau khi trao đổi yêu cầu.",
   },
   {
     question: "Chi phí thiết kế website được tính như thế nào?",
@@ -127,7 +111,7 @@ export const webDesignFaqs = [
     answer: "Phương án quản trị được thống nhất theo dự án. Đội ngũ sẽ hướng dẫn cách cập nhật nội dung và sử dụng các phần được bàn giao.",
   },
   {
-    question: "FoTech có thể phát triển thêm tính năng riêng không?",
+    question: "FoTech Solutions có thể phát triển thêm tính năng riêng không?",
     answer: "Có thể trao đổi các tính năng và tích hợp cần thiết trong giai đoạn tiếp nhận yêu cầu để xác định phạm vi phù hợp.",
   },
 ];

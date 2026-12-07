@@ -55,7 +55,7 @@ export function NavbarMobileDrawer({
           <div className="mt-6 space-y-1.5">
             {config.showProducts && <>
               <div className="px-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Sản phẩm FoTech
+                Sản phẩm FoTech Solutions
               </div>
               {ECOSYSTEM_PRODUCTS.map((prod) => {
               return (

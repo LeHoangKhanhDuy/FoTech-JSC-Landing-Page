@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Đổi màu thương hiệu cho từng phòng khám tại đây */
+:root {
+  --primary: #0f4c4a;
+  --cta: #c2412d; /* chỉ dùng cho nút đặt lịch */
+  --mint: #e3f2ee;
+
+  --background: #fff;
+  --foreground: #17302f;
+  --card: #fff;
+  --card-foreground: #17302f;
+  --popover: #fff;
+  --popover-foreground: #17302f;
+  --primary-foreground: #fff;
+  --secondary: #e3f2ee;
+  --secondary-foreground: #0f4c4a;
+  --muted: #f3f6f5;
+  --muted-foreground: #526967;
+  --accent: #e3f2ee;
+  --accent-foreground: #0f4c4a;
+  --destructive: #b91c1c;
+  --border: #d3e0dd;
+  --input: #b4c6c2;
+  --ring: #0f4c4a;
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-google-sans), system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --color-cta: var(--cta);
+  --color-mint: var(--mint);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { scroll-padding-top: 80px; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body { @apply bg-background leading-relaxed text-foreground antialiased; }
+  h1, h2, h3 { @apply font-bold text-balance; }
+  h2 { @apply text-[clamp(1.75rem,3.2vw,2.5rem)] leading-tight tracking-tight text-primary; }
+  h3 { @apply text-xl leading-snug; }
+}
+
+@utility wrap {
+  width: min(1120px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+@utility section-y {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+/* Thanh cuộn nổi, xám nhạt, không có nền */
+.os-scrollbar {
+  --os-size: 10px;
+  --os-padding-perpendicular: 2px;
+  --os-track-bg: transparent;
+  --os-track-bg-hover: transparent;
+  --os-track-bg-active: transparent;
+  --os-handle-bg: rgb(148 163 184 / 0.55);
+  --os-handle-bg-hover: rgb(148 163 184 / 0.8);
+  --os-handle-bg-active: rgb(148 163 184 / 0.95);
+  --os-handle-border-radius: 999px;
+}
+
+/* Chấm chuyển slide của banner */
+.banner .swiper-pagination-bullet { width: 24px; height: 4px; border-radius: 2px; background: var(--primary); opacity: 0.35; transition: opacity 0.3s; }
+.banner .swiper-pagination-bullet-active { opacity: 1; }
