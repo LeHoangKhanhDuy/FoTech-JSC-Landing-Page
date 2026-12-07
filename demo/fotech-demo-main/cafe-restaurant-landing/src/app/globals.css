@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Đổi màu thương hiệu cho từng quán tại đây */
+:root {
+  color-scheme: dark; /* bộ chọn ngày giờ của trình duyệt cũng tối */
+  --background: #101713; /* xanh rêu rất đậm */
+  --foreground: #ece6d8; /* ngà */
+  --primary: #c9a86a; /* đồng */
+  --card: #17201a;
+  --card-foreground: #ece6d8;
+  --popover: #17201a;
+  --popover-foreground: #ece6d8;
+  --primary-foreground: #101713;
+  --secondary: #17201a;
+  --secondary-foreground: #ece6d8;
+  --muted: #17201a;
+  --muted-foreground: #a9ad9f;
+  --accent: #1f2a22;
+  --accent-foreground: #ece6d8;
+  --destructive: #f19b8f;
+  --border: #34392c;
+  --input: #5b5d49;
+  --ring: #c9a86a;
+  --radius: 0rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-heading: var(--font-display), Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body { @apply bg-background leading-relaxed text-foreground antialiased; }
+  h1, h2, h3 { @apply font-heading font-light text-balance; }
+  h2 { @apply text-4xl leading-tight md:text-5xl; }
+  h3 { @apply text-3xl leading-snug text-primary; }
+}
+
+@utility wrap {
+  width: min(1100px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+@utility section-y {
+  padding-block: clamp(5rem, 11vw, 9.5rem);
+}

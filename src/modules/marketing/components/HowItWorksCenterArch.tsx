@@ -16,7 +16,7 @@ export function HowItWorksCenterArch({
     >
       <img
         src={ecosystemCore}
-        alt="Nền tảng FoTech kết nối các giải pháp trong hệ sinh thái"
+        alt="Nền tảng FoTech Solutions kết nối các giải pháp trong hệ sinh thái"
         className="h-full max-h-[560px] w-full max-w-[560px] object-contain"
         loading="lazy"
         decoding="async"

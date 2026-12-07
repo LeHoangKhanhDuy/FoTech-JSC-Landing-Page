@@ -20,6 +20,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/demos/:path([a-z0-9-]+(?:/[a-z0-9-]+)*)", "destination": "/demos/:path/index.html" },
     { "source": "/app/fohrm", "destination": "/app/fohrm.html" },
     { "source": "/app/fomed", "destination": "/app/fomed.html" },
     { "source": "/(.*)", "destination": "/index.html" }

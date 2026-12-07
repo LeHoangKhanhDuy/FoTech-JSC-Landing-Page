@@ -5,7 +5,7 @@ export default function EcosystemHeader() {
         Các Nền Tảng Chuyển Đổi Số <br className="hidden sm:inline" />
         Hàng Đầu Từ{" "}
         <span className="bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-500 dark:to-cyan-400 bg-clip-text text-transparent">
-          FoTech
+          FoTech Solutions
         </span>
       </h2>
 

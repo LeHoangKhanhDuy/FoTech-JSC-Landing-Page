@@ -22,7 +22,7 @@ const routeMetadata: RouteMetadata[] = [
     description:
       'FoHRM (FoTech HRM) là phần mềm quản lý nhân sự của FoTech Solutions: chấm công, hồ sơ, đơn từ và tính lương. Dùng thử miễn phí 14 ngày.',
     keywords:
-      'FoHRM, FoTech HRM, FoTech FoHRM, FoHRM FoTech, phần mềm quản lý nhân sự, phần mềm HRM, chấm công FaceID, phần mềm chấm công, tính lương tự động, trợ lý AI FINA, chi lương Bank API',
+      'FoHRM, FoTech HRM, FoTech FoHRM, FoHRM FoTech Solutions, phần mềm quản lý nhân sự, phần mềm HRM, chấm công FaceID, phần mềm chấm công, tính lương tự động, trợ lý AI FINA, chi lương Bank API',
     canonical: 'https://www.fotech.solutions/app/fohrm',
     image: 'https://www.fotech.solutions/fohrm-og-image.png',
     imageAlt: 'FoHRM - Phần mềm quản lý nhân sự, chấm công và tính lương',
@@ -192,7 +192,18 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
-  plugins: [react(), tailwindcss(), localContactApi(), routeMetadataHtml()],
+  plugins: [react(), tailwindcss(), localContactApi(), routeMetadataHtml(), {
+    name: 'demo-directory-index',
+    configureServer(server) {
+      server.middlewares.use((request, _response, next) => {
+        const url = new URL(request.url ?? '/', 'http://localhost');
+        if (/^\/demos\/[\w-]+(?:\/[\w-]+)*\/?$/.test(url.pathname)) {
+          request.url = url.pathname.replace(/\/?$/, '/index.html') + url.search;
+        }
+        next();
+      });
+    },
+  }],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

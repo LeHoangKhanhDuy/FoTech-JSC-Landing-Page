@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import FoTechLogo from "@/assets/fotech/FoTech_Logo.png";
 import FoMedLogo from "@/assets/fomed/FoMed_Logo.png";
 
 const STORAGE_KEY = "fotech_splash_seen";
@@ -63,8 +62,8 @@ export default function SplashScreen() {
       <div className="relative z-10 flex flex-col items-center">
         <div className="flex h-20 w-20 items-center justify-center sm:h-24 sm:w-24">
           <img
-            src={isFoMedPage ? FoMedLogo : FoTechLogo}
-            alt={isFoMedPage ? "FoMed Logo" : "FoTech Logo"}
+            src={isFoMedPage ? FoMedLogo : "/FINA_Logo.png"}
+            alt={isFoMedPage ? "FoMed Logo" : "FoTech Solutions Logo"}
             className="h-full w-full object-contain"
           />
         </div>

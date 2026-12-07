@@ -60,7 +60,7 @@ const plans = [
       "Tích hợp hệ thống bên thứ 3",
       "Hỗ trợ triển khai, đào tạo",
       "Bảo trì và nâng cấp lâu dài",
-      "Hỗ trợ 1:1 từ đội ngũ FoTech",
+      "Hỗ trợ 1:1 từ đội ngũ FoTech Solutions",
     ],
   },
 ];

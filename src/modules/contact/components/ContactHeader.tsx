@@ -10,7 +10,7 @@ export function ContactHeader({ type, title, subtitle }: ContactHeaderProps) {
   const modalTitle =
     title ||
     (type === "demo"
-      ? "Đặt lịch trải nghiệm sản phẩm FoTech"
+      ? "Đặt lịch trải nghiệm sản phẩm FoTech Solutions"
       : type === "trial"
         ? "Bắt đầu dùng thử miễn phí 14 ngày"
         : "Đăng ký tư vấn giải pháp doanh nghiệp");
@@ -18,7 +18,7 @@ export function ContactHeader({ type, title, subtitle }: ContactHeaderProps) {
   const modalSubtitle =
     subtitle ||
     (type === "demo"
-      ? "Trực tiếp trải nghiệm tính năng của các sản phẩm FoTech cùng đội ngũ chuyên gia."
+      ? "Trực tiếp trải nghiệm tính năng của các sản phẩm FoTech Solutions cùng đội ngũ chuyên gia."
       : type === "trial"
         ? "Khởi tạo không gian làm việc thử nghiệm cho doanh nghiệp bạn chỉ trong 5 phút."
         : "");
