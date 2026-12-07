@@ -1,5 +1,4 @@
 import { Link, useLocation } from 'react-router-dom';
-import FoTechLogo from '@/assets/fotech/FoTech_Logo.png';
 import type { NavbarPageConfig } from '@/components/layout/navbar/navbarData';
 
 export default function CorporateLogoMark({ config }: { config: NavbarPageConfig }) {
@@ -20,7 +19,7 @@ export default function CorporateLogoMark({ config }: { config: NavbarPageConfig
     >
       <div className="relative flex h-12 w-12 shrink-0 items-center justify-center transition-transform group-hover:scale-105">
         <img
-          src={config.logoSrc ?? FoTechLogo}
+          src={config.logoSrc ?? "/FINA_Logo.png"}
           alt={`${config.brandName} logo`}
           className={`h-full w-full object-contain ${config.logoSrc ? "" : "scale-[1.3]"}`}
         />

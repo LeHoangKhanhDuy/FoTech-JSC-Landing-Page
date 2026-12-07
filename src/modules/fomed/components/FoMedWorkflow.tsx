@@ -113,7 +113,7 @@ export function FoMedWorkflow({ onContact }: FoMedWorkflowProps) {
               <h3 className="mt-2 text-xl font-black leading-tight sm:text-2xl">Số hóa quy trình khám chữa bệnh cùng FoMed</h3>
             </div>
             <p className="mt-4 max-w-sm text-center text-sm leading-6 text-white/75 sm:ml-auto sm:mt-0 sm:text-left">
-              Tối ưu vận hành phòng khám, nâng cao trải nghiệm bệnh nhân và phát triển bền vững với giải pháp từ FoTech.
+              Tối ưu vận hành phòng khám, nâng cao trải nghiệm bệnh nhân và phát triển bền vững với giải pháp từ FoTech Solutions.
             </p>
             <button
               type="button"

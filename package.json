@@ -4,6 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "build:demos": "node scripts/build-demos.mjs && node scripts/unpack-tea-demo.mjs",
+    "predev": "npm run build:demos",
+    "prebuild": "npm run build:demos",
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
     "lint": "eslint .",

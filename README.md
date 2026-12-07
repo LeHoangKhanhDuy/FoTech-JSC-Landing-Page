@@ -1,6 +1,6 @@
 # FoTech Solutions — Website hệ sinh thái
 
-Website giới thiệu hệ sinh thái sản phẩm FoTech Solutions, xây dựng bằng React, TypeScript và Vite. Ứng dụng gồm trang doanh nghiệp FoTech, landing page riêng cho FoHRM và FoMed, các section giới thiệu sản phẩm, bảng giá, biểu mẫu liên hệ và API gửi email.
+Website giới thiệu hệ sinh thái sản phẩm FoTech Solutions, xây dựng bằng React, TypeScript và Vite. Ứng dụng gồm trang doanh nghiệp FoTech Solutions, landing page riêng cho FoHRM và FoMed, các section giới thiệu sản phẩm, bảng giá, biểu mẫu liên hệ và API gửi email.
 
 ## Mục lục
 
@@ -46,13 +46,15 @@ Các lệnh dự án:
 | `npm run preview` | Phục vụ thử bản build local |
 | `npm run lint` | Kiểm tra quy tắc ESLint |
 
+Trang `/app/webdesign#projects` hiển thị các mẫu trong `demo/fotech-demo-main`. Khi chạy dev hoặc build, dự án tự xuất từng mẫu Next.js vào `public/demos/<tên-mẫu>/`. Lần đầu cần kết nối mạng để tải các gói npm và phông chữ. Những lần sau chỉ build lại mẫu có thay đổi. Có thể chạy riêng bước này bằng `npm run build:demos`.
+
 ## Biến môi trường
 
 Tạo file `.env.local` ở thư mục gốc cho môi trường local. Các giá trị này chỉ dùng ở server; không thêm tiền tố `VITE_` cho API key và không commit file môi trường.
 
 ```dotenv
 RESEND_API_KEY=re_your_resend_api_key
-RESEND_FROM_EMAIL="FoTech Website <website@your-verified-domain.example>"
+RESEND_FROM_EMAIL="FoTech Solutions Website <website@your-verified-domain.example>"
 CONTACT_TO_EMAIL=your-inbox@example.com
 ```
 
@@ -75,7 +77,7 @@ Khi chạy local, Vite đọc các biến trên và cung cấp endpoint giả l�
 
 FoCode và Troo.vn hiện được giới thiệu trong nội dung hệ sinh thái, menu và phần dịch vụ; router hiện chưa khai báo landing page riêng cho hai sản phẩm này.
 
-Các trang dùng chung navbar, footer doanh nghiệp, modal liên hệ và một số tiện ích giao diện. Logo trên navbar dẫn về trang chủ FoTech. FoHRM dùng giao diện tối mặc định; FoMed chỉ dùng giao diện sáng; trang FoTech có thể đổi giao diện và lưu lựa chọn trong trình duyệt.
+Các trang dùng chung navbar, footer doanh nghiệp, modal liên hệ và một số tiện ích giao diện. Logo trên navbar dẫn về trang chủ FoTech Solutions. FoHRM dùng giao diện tối mặc định; FoMed chỉ dùng giao diện sáng; trang FoTech Solutions có thể đổi giao diện và lưu lựa chọn trong trình duyệt.
 
 ## Cấu trúc source
 
@@ -97,9 +99,9 @@ src/
     feature/                 Nội dung tích hợp và tính năng
     fohrm/                   Hero, Bento, quy trình và bảng giá FoHRM
     fomed/                   Hero, tính năng, workflow, bảng giá và footer FoMed
-    hero/                    Hero trang FoTech
-    marketing/               Section giới thiệu FoTech
-    pricing/                 Danh mục dịch vụ và bảng giá trang FoTech
+    hero/                    Hero trang FoTech Solutions
+    marketing/               Section giới thiệu FoTech Solutions
+    pricing/                 Danh mục dịch vụ và bảng giá trang FoTech Solutions
   pages/                     Composition các trang theo route
   routes/                    Khai báo route và favicon động
   services/                  Gửi email liên hệ và tiện ích dịch vụ

@@ -17,7 +17,7 @@ const DEFAULT_TITLE = "FoTech Solutions | Hệ sinh thái giải pháp công ngh
 const DEFAULT_DESCRIPTION =
   "FoTech Solutions phát triển hệ sinh thái công nghệ gồm FoHRM, FoMed, FoCode và Troo.vn. Cung cấp giải pháp quản lý, chuyển đổi số và thiết kế website cho doanh nghiệp.";
 const DEFAULT_KEYWORDS =
-  "FoTech, FoHRM, Quản trị nhân sự AI, Chuyển đổi số doanh nghiệp, phần mềm tính lương tự động, ERP Việt Nam, FoMed, FoCode, Troo.vn, HR Tech 2026";
+  "FoTech Solutions, FoHRM, Quản trị nhân sự AI, Chuyển đổi số doanh nghiệp, phần mềm tính lương tự động, ERP Việt Nam, FoMed, FoCode, Troo.vn, HR Tech 2026";
 const BASE_URL = "https://www.fotech.solutions";
 const DEFAULT_OG_IMAGE = `${BASE_URL}/fotech-og-image.png`;
 

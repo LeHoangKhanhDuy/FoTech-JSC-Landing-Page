@@ -91,7 +91,7 @@ export function useContactModal({
         }
 
         setIsSuccess(true);
-        toast.success("Đăng ký thành công! Đội ngũ FoTech sẽ hỗ trợ bạn ngay.");
+        toast.success("Đăng ký thành công! Đội ngũ FoTech Solutions sẽ hỗ trợ bạn ngay.");
       } catch (error) {
         const message = error instanceof Error
           ? error.message

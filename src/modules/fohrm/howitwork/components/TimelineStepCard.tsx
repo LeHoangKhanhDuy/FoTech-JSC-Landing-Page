@@ -21,11 +21,11 @@ export function TimelineStepCard({
         <span>{step.badge}</span>
       </div>
 
-      <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+      <h3 className="mt-3 text-xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-2xl lg:text-3xl">
         {step.title}
       </h3>
 
-      <p className="mt-3 text-sm text-justify leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+      <p className="mt-3 text-sm text-left sm:text-justify leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
         {step.description}
       </p>
 
@@ -49,16 +49,16 @@ export function TimelineStepCard({
       </ul>
 
       {step.metrics && step.metrics.length > 0 && (
-        <div className="mt-6 grid grid-cols-3 gap-2.5">
+        <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-2.5">
           {step.metrics.map((metric, idx) => (
             <div
               key={idx}
-              className="rounded-xl border border-slate-100/80 bg-white/70 p-2.5 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900/60"
+              className="rounded-xl border border-slate-200/90 bg-slate-50/90 p-2 sm:p-2.5 text-center shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900/70"
             >
-              <div className="text-base font-extrabold text-blue-600 dark:text-cyan-400 sm:text-lg">
+              <div className="text-sm font-extrabold text-blue-600 dark:text-cyan-400 sm:text-base lg:text-lg">
                 {metric.value}
               </div>
-              <div className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+              <div className="mt-0.5 text-[10px] sm:text-[11px] font-medium text-slate-600 dark:text-slate-400 truncate">
                 {metric.label}
               </div>
             </div>
