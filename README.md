@@ -46,7 +46,7 @@ Các lệnh dự án:
 | `npm run preview` | Phục vụ thử bản build local |
 | `npm run lint` | Kiểm tra quy tắc ESLint |
 
-Trang `/app/webdesign#projects` hiển thị các mẫu trong `demo/fotech-demo-main`. Khi chạy dev hoặc build, dự án tự xuất từng mẫu Next.js vào `public/demos/<tên-mẫu>/`. Lần đầu cần kết nối mạng để tải các gói npm và phông chữ. Những lần sau chỉ build lại mẫu có thay đổi. Có thể chạy riêng bước này bằng `npm run build:demos`.
+Trang `/app/webdesign#projects` dùng các mẫu trong `demo/fotech-demo-main`. Mỗi mẫu gồm ảnh `desktop.jpg` và gói website tĩnh `site.tar.gz`. Khi chạy dev hoặc build, `npm run build:demos` giải nén các mẫu vào `public/demos/<tên-mẫu>/`. Thư mục `demo-videos` lưu riêng tư liệu video.
 
 ## Biến môi trường
 

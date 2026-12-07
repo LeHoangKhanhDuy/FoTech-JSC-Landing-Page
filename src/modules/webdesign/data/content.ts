@@ -1,4 +1,4 @@
-import teaPreview from "../../../../demo/tea-cafe-bar/desktop.jpg";
+import teaPreview from "../../../../demo/fotech-demo-main/tea-cafe-bar/desktop.jpg";
 import targetIcon from "@/assets/webdesign/webdesign-icon-target.webp";
 import screenIcon from "@/assets/webdesign/webdesign-icon-screen.webp";
 import gearIcon from "@/assets/webdesign/webdesign-icon-gear.webp";
@@ -69,7 +69,7 @@ export const webDesignSteps = [
 ];
 
 const previewRoot = "../../../../demo/fotech-demo-main";
-const previews = import.meta.glob<string>("../../../../demo/fotech-demo-main/*-landing/demo/desktop.jpg", {
+const previews = import.meta.glob<string>("../../../../demo/fotech-demo-main/*-landing/desktop.jpg", {
   eager: true, import: "default",
 });
 
@@ -81,7 +81,7 @@ const landingProjects = [
   { slug: "bus-company-landing", title: "Nhà xe An Phát", category: "Vận tải hành khách", description: "Tra cứu tuyến xe, xem giờ khởi hành và thử đặt chỗ." },
 ].map(project => ({
   ...project,
-  image: previews[`${previewRoot}/${project.slug}/demo/desktop.jpg`],
+  image: previews[`${previewRoot}/${project.slug}/desktop.jpg`],
   href: `/demos/${project.slug}/`,
 }));
 
