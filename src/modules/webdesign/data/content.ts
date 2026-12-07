@@ -1,3 +1,4 @@
+import teaPreview from "../../../../demo/tea-cafe-bar/desktop.jpg";
 import targetIcon from "@/assets/webdesign/webdesign-icon-target.webp";
 import screenIcon from "@/assets/webdesign/webdesign-icon-screen.webp";
 import gearIcon from "@/assets/webdesign/webdesign-icon-gear.webp";
@@ -72,7 +73,7 @@ const previews = import.meta.glob<string>("../../../../demo/fotech-demo-main/*-l
   eager: true, import: "default",
 });
 
-export const webDesignProjects = [
+const landingProjects = [
   { slug: "tech-company-landing", title: "FoTech Solutions", category: "Doanh nghiệp công nghệ", description: "Khám phá dịch vụ phần mềm, quy trình triển khai và biểu mẫu tư vấn." },
   { slug: "cafe-restaurant-landing", title: "Hiên Nhà", category: "Cà phê và nhà hàng", description: "Xem thực đơn theo nhóm món và thử chọn thời gian đặt bàn." },
   { slug: "dental-clinic-landing", title: "Nha khoa An Nhiên", category: "Phòng khám nha khoa", description: "Tìm hiểu dịch vụ, xem bảng giá và trải nghiệm đặt lịch khám." },
@@ -83,6 +84,18 @@ export const webDesignProjects = [
   image: previews[`${previewRoot}/${project.slug}/demo/desktop.jpg`],
   href: `/demos/${project.slug}/`,
 }));
+
+export const webDesignProjects = [
+  ...landingProjects,
+  {
+    slug: "tea-cafe-bar",
+    title: "HAO — The Tea Bar",
+    category: "Trà thủ công",
+    description: "Xem thực đơn trà Việt, khám phá không gian quán và tìm chi nhánh HAO.",
+    image: teaPreview,
+    href: "/demos/tea-cafe-bar/",
+  },
+];
 
 export const webDesignTypes = [
   { title: "Website doanh nghiệp", description: "Giới thiệu công ty, sản phẩm và dịch vụ.", image: screenIcon, alt: "Website doanh nghiệp" },
