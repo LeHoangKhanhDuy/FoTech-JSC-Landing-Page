@@ -79,6 +79,7 @@
           document.documentElement.classList.add("dark");
           return;
         }
+        if (/^\/(?:app\/)?webdesign\/?$/i.test(window.location.pathname)) return;
         if (window.location.pathname.startsWith("/app/fomed")) {
           if (localStorage.getItem("fomed-theme") === "dark") {
             document.documentElement.classList.add("dark");
