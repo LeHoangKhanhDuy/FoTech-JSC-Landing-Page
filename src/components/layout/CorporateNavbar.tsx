@@ -3,7 +3,7 @@ import { Menu, ArrowUpRight } from "lucide-react";
 import CorporateLogoMark from "@/components/layout/CorporateLogoMark";
 import { NavbarDesktopMenu } from "@/components/layout/navbar/NavbarDesktopMenu";
 import { NavbarMobileDrawer } from "@/components/layout/navbar/NavbarMobileDrawer";
-import { acquireScrollLock } from "@/utils/scrollLock";
+import { acquireScrollLock, getPageScrollY } from "@/utils/scrollLock";
 import { getNavbarPageConfig } from "@/components/layout/navbar/navbarData";
 import { useLocation } from "react-router-dom";
 
@@ -28,9 +28,10 @@ export default function CorporateNavbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(getPageScrollY() > 20);
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);

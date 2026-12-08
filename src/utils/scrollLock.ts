@@ -46,6 +46,10 @@ function unlockDocumentScroll() {
   window.scrollTo(0, lockedScrollY);
 }
 
+export function getPageScrollY() {
+  return activeLocks > 0 ? lockedScrollY : window.scrollY;
+}
+
 export function acquireScrollLock() {
   if (activeLocks === 0) lockDocumentScroll();
   activeLocks += 1;
