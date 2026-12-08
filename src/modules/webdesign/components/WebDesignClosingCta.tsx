@@ -16,7 +16,6 @@ export function WebDesignClosingCta({ onConsult }: WebDesignClosingCtaProps) {
         <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">Hãy liên hệ để được tư vấn miễn phí và nhận phương án phù hợp với mục tiêu của bạn.</p>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <button type="button" onClick={onConsult} className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700">Nhận tư vấn miễn phí <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
-          <a href="#projects" className="inline-flex items-center justify-center rounded-xl border border-blue-200 bg-white px-5 py-3 text-sm font-bold text-blue-700 transition hover:border-blue-400">Xem concept giao diện</a>
         </div>
       </div>
     </section>
