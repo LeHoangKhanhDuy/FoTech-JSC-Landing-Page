@@ -1,4 +1,5 @@
 import { memo, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import Button from "@/components/ui/Button";
@@ -37,8 +38,8 @@ export const ContactModal = memo(function ContactModal({
 
   if (!isOpen) return null;
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+  return createPortal(
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
       <div
         className="fixed inset-0 bg-slate-950/75 transition-opacity duration-200 transform-gpu"
         onClick={onClose}
@@ -93,8 +94,7 @@ export const ContactModal = memo(function ContactModal({
           </div>
         )}
       </div>
-    </div>
-  );
+    </div>, document.body);
 });
 
 export default ContactModal;

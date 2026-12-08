@@ -26,17 +26,19 @@ export function TimelineVisualCard({
         }`}
       />
 
-      <div className="relative flex w-full items-center justify-center">
+      <div
+        className={`relative isolate overflow-hidden rounded-2xl border border-blue-200 bg-slate-50 transition-[scale,box-shadow] duration-500 ease-out group-hover:scale-[1.02] sm:rounded-3xl ${
+          isActive
+            ? 'shadow-[0_12px_30px_rgba(37,99,235,0.2)]'
+            : 'shadow-[0_6px_18px_rgba(15,23,42,0.1)]'
+        }`}
+      >
         <img
           src={step.image}
           alt={step.imageAlt || step.title}
           loading="lazy"
           decoding="async"
-          className={`w-full h-auto object-contain transition-all duration-500 ease-out group-hover:scale-[1.02] ${
-            isActive
-              ? 'drop-shadow-[0_18px_34px_rgba(37,99,235,0.22)] dark:drop-shadow-[0_20px_40px_rgba(37,99,235,0.45)]'
-              : 'drop-shadow-[0_10px_24px_rgba(15,23,42,0.08)] dark:drop-shadow-[0_12px_28px_rgba(2,8,23,0.7)]'
-          }`}
+          className="block h-auto w-full object-contain"
         />
       </div>
     </motion.div>
