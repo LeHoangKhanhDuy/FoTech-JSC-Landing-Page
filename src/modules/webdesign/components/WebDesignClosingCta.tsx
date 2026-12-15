@@ -7,7 +7,7 @@ interface WebDesignClosingCtaProps {
 
 export function WebDesignClosingCta({ onConsult }: WebDesignClosingCtaProps) {
   return (
-    <section className="relative overflow-hidden bg-[#eaf4ff] px-5 py-16 text-center sm:px-8 sm:py-20">
+    <section id="webdesign-contact" className="relative overflow-hidden bg-[#eaf4ff] px-5 py-16 text-center sm:px-8 sm:py-20">
       <div aria-hidden="true" className="absolute inset-x-0 bottom-[-7rem] h-72 rounded-[50%_50%_0_0] bg-gradient-to-r from-blue-200/55 via-white/70 to-sky-200/55" />
       <img src={ideaArt} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute -right-8 top-1/2 hidden h-52 w-52 -translate-y-1/2 object-contain opacity-80 lg:block" />
       <div className="relative mx-auto max-w-3xl">
