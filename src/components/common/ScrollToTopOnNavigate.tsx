@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 export default function ScrollToTopOnNavigate() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const sectionVisit = pathname.startsWith("/app/webdesign") && hash ? key : null;
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
@@ -49,6 +50,7 @@ export default function ScrollToTopOnNavigate() {
           const lenis = (
             window as unknown as {
               __lenis?: {
+                resize: () => void;
                 scrollTo: (
                   target: HTMLElement,
                   options?: { offset?: number; duration?: number }
@@ -58,6 +60,7 @@ export default function ScrollToTopOnNavigate() {
           ).__lenis;
 
           if (lenis) {
+            lenis.resize();
             lenis.scrollTo(target, { offset: -80, duration: 1.2 });
           } else {
             const top = target.getBoundingClientRect().top + window.scrollY - 80;
@@ -89,7 +92,7 @@ export default function ScrollToTopOnNavigate() {
       cancelAnimationFrame(rafId);
       clearTimeout(timeoutId);
     };
-  }, [pathname, hash]);
+  }, [pathname, hash, sectionVisit]);
 
   return null;
 }

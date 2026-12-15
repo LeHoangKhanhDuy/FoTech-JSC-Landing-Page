@@ -74,11 +74,11 @@ const previews = import.meta.glob<string>("../../../../demo/fotech-demo-main/*-l
 });
 
 const landingProjects = [
-  { slug: "tech-company-landing", title: "FoTech Solutions", category: "Doanh nghiệp công nghệ", description: "Khám phá dịch vụ phần mềm, quy trình triển khai và biểu mẫu tư vấn." },
-  { slug: "cafe-restaurant-landing", title: "Hiên Nhà", category: "Cà phê và nhà hàng", description: "Xem thực đơn theo nhóm món và thử chọn thời gian đặt bàn." },
-  { slug: "dental-clinic-landing", title: "Nha khoa An Nhiên", category: "Phòng khám nha khoa", description: "Tìm hiểu dịch vụ, xem bảng giá và trải nghiệm đặt lịch khám." },
-  { slug: "spa-landing", title: "Mộc An Spa", category: "Spa và chăm sóc sắc đẹp", description: "Khám phá các liệu trình, xem giá và chọn lịch chăm sóc." },
-  { slug: "bus-company-landing", title: "Nhà xe An Phát", category: "Vận tải hành khách", description: "Tra cứu tuyến xe, xem giờ khởi hành và thử đặt chỗ." },
+  { slug: "tech-company-landing", title: "Landing Page", category: "Doanh nghiệp công nghệ", description: "Khám phá dịch vụ phần mềm, quy trình triển khai và biểu mẫu tư vấn." },
+  { slug: "cafe-restaurant-landing", title: "Nhà Hàng", category: "Cà phê và nhà hàng", description: "Xem thực đơn theo nhóm món và thử chọn thời gian đặt bàn." },
+  { slug: "dental-clinic-landing", title: "Phòng Khám", category: "Phòng khám nha khoa", description: "Tìm hiểu dịch vụ, xem bảng giá và trải nghiệm đặt lịch khám." },
+  { slug: "spa-landing", title: "Spa", category: "Spa và chăm sóc sắc đẹp", description: "Khám phá các liệu trình, xem giá và chọn lịch chăm sóc." },
+  { slug: "bus-company-landing", title: "Nhà xe", category: "Vận tải hành khách", description: "Tra cứu tuyến xe, xem giờ khởi hành và thử đặt chỗ." },
 ].map(project => ({
   ...project,
   image: previews[`${previewRoot}/${project.slug}/desktop.jpg`],
@@ -89,7 +89,7 @@ export const webDesignProjects = [
   ...landingProjects,
   {
     slug: "tea-cafe-bar",
-    title: "HAO — The Tea Bar",
+    title: "Cà phê",
     category: "Trà thủ công",
     description: "Xem thực đơn trà Việt, khám phá không gian quán và tìm chi nhánh HAO.",
     image: teaPreview,
