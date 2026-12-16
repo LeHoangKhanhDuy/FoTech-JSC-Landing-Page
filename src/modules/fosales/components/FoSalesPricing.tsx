@@ -7,7 +7,7 @@ const currency = new Intl.NumberFormat("vi-VN");
 
 const plans = [
   {
-    name: "Khởi Nghiệp",
+    name: "Gói Khởi nghiệp",
     tier: "Basic",
     icon: Store,
     monthlyMin: 120_000,
@@ -21,7 +21,7 @@ const plans = [
     ],
   },
   {
-    name: "Tiêu Chuẩn",
+    name: "Gói Tiêu chuẩn",
     tier: "Pro",
     icon: Coffee,
     monthlyMin: 250_000,
@@ -36,7 +36,7 @@ const plans = [
     ],
   },
   {
-    name: "Chuỗi / Mở Rộng",
+    name: "Gói giành cho Chuỗi",
     icon: Building2,
     monthlyMin: 450_000,
     monthlyMax: 700_000,
@@ -79,12 +79,11 @@ export default function FoSalesPricing({ onConsult }: { onConsult: (name: string
         </Reveal>
         <div className="mx-auto grid max-w-lg gap-5 lg:max-w-none lg:grid-cols-3">
           {plans.map((plan, index) => {
-            const { name, tier, audience, features, icon: Icon } = plan;
+            const { name, tier, audience, features } = plan;
             return (
               <Reveal key={name} delay={index * 0.08}
                 className={`flex flex-col rounded-3xl border bg-white p-5 sm:p-7 lg:px-5 xl:px-8 ${tier === "Pro" ? "border-[#EC5F0A] shadow-xl shadow-orange-600/10" : "border-orange-100"}`}>
                 <div className="flex items-center gap-2">
-                  <Icon className="size-10 shrink-0 rounded-xl bg-orange-100 p-2.5 text-orange-700" />
                   <h3 className="text-lg font-bold sm:text-xl">{name}</h3>
                   {tier && <span className="rounded-full bg-orange-50 px-2 py-1 text-xs font-bold text-orange-800">{tier}</span>}
                 </div>
