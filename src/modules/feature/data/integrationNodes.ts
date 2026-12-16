@@ -4,7 +4,7 @@ import {
   Briefcase,
   BellRing,
   FolderSync,
-  ShoppingCart,
+  ContactRound,
 } from "lucide-react";
 import { IntegrationFeatureData } from "@/modules/feature/types/feature-type";
 
@@ -13,7 +13,7 @@ export const integrationFeatureData: IntegrationFeatureData = {
   title: "Đồng bộ dữ liệu toàn doanh nghiệp trên",
   titleHighlight: "1 Hub duy nhất",
   subtitle:
-    "Xóa bỏ rào cản phòng ban. FoTech Hub kết nối xuyên suốt luồng công việc từ Quản trị nhân sự, Vận hành phòng khám đến Sàn thương mại. Mọi dữ liệu được tự động hóa, cập nhật theo thời gian thực để giúp ban lãnh đạo ra quyết định tức thì",
+    "Xóa bỏ rào cản phòng ban. FoTech Hub kết nối xuyên suốt luồng công việc giữa quản trị nhân sự và vận hành phòng khám. Mọi dữ liệu được tự động hóa, cập nhật theo thời gian thực để giúp ban lãnh đạo ra quyết định tức thì",
   ctaText: "Trải nghiệm FoTech Hub",
   hubName: "FOTECH HUB",
   nodes: [
@@ -79,15 +79,15 @@ export const integrationFeatureData: IntegrationFeatureData = {
     },
     {
       id: "crm",
-      label: "Sales & CRM",
+      label: "CRM",
       sublabel: "Quản Trị Khách Hàng",
-      icon: ShoppingCart,
+      icon: ContactRound,
       angle: 300,
       x: 15.4,
       y: 30,
       status: "synced",
       description:
-        "Quản lý vòng đời khách hàng, đồng bộ luồng đơn hàng đa kênh (FoCode).",
+        "Đồng bộ thông tin và lịch sử chăm sóc khách hàng.",
     },
   ],
 };

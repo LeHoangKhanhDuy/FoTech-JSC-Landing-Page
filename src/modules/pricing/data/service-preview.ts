@@ -3,12 +3,8 @@ import {
   Globe,
   Users,
   CheckCircle2,
-  Home,
-  Calculator,
   Stethoscope,
   ShieldCheck,
-  ShoppingBag,
-  Code2,
   Layers,
   Zap,
 } from 'lucide-react';
@@ -92,34 +88,6 @@ export const SERVICE_PREVIEW_CONFIGS: Record<ServiceId, ServicePreviewConfigItem
       },
     ],
   },
-  troovn: {
-    gradient:
-      'from-[#FFFBEB] to-[#F59E0B]/10 dark:from-[#F59E0B]/20 dark:to-slate-900/80 border-[#F59E0B]/25',
-    icon: Home,
-    iconColor: 'text-[#B45309] dark:text-[#FBBF24]',
-    title: 'Troo.vn PropTech Platform',
-    badge: 'Chính chủ 100%',
-    badgeClass:
-      'text-[#92400E] bg-[#F59E0B]/15 dark:text-[#FBBF24] dark:bg-[#F59E0B]/15 border-[#F59E0B]/40 dark:border-[#F59E0B]/30',
-    indicator: {
-      type: 'detail',
-      detailTitle: 'Tự động chốt điện nước',
-      detailValue: 'Xuất hóa đơn Zalo/App',
-      detailIcon: Calculator,
-    },
-    stats: [
-      {
-        label: 'Tỷ lệ lấp đầy phòng',
-        value: '98.5%',
-        colorClass: 'text-[#B45309] dark:text-[#FBBF24]',
-      },
-      {
-        label: 'Hợp đồng điện tử',
-        value: '100% Digital',
-        colorClass: 'text-emerald-600 dark:text-emerald-400',
-      },
-    ],
-  },
   fomed: {
     gradient:
       'from-[#E6F3F1] to-[#E6F3F1]/80 dark:from-[#0B4F4A]/30 dark:to-slate-900/80 border-[#0B4F4A]/20',
@@ -145,34 +113,6 @@ export const SERVICE_PREVIEW_CONFIGS: Record<ServiceId, ServicePreviewConfigItem
         label: 'Kho dược tự động',
         value: 'Chính xác 100%',
         colorClass: 'text-[#0B4F4A] dark:text-[#76D7CC]',
-      },
-    ],
-  },
-  focode: {
-    gradient:
-      'from-orange-50 to-amber-50/80 dark:from-orange-900/30 dark:to-slate-900/80 border-orange-100',
-    icon: ShoppingBag,
-    iconColor: 'text-orange-700 dark:text-orange-300',
-    title: 'FoCode Marketplace',
-    badge: '1.000+ Repos',
-    badgeClass:
-      'text-orange-800 bg-orange-100 dark:text-orange-300 dark:bg-orange-950/60 border-orange-300/80 dark:border-orange-500/30',
-    indicator: {
-      type: 'detail',
-      detailTitle: 'Bàn giao mã nguồn',
-      detailValue: 'Tự động 1-Click',
-      detailIcon: Code2,
-    },
-    stats: [
-      {
-        label: 'Tiết kiệm thời gian',
-        value: '80% Dev',
-        colorClass: 'text-orange-700 dark:text-orange-300',
-      },
-      {
-        label: 'Kiểm duyệt Clean Code',
-        value: '100% Clean',
-        colorClass: 'text-blue-600 dark:text-blue-400',
       },
     ],
   },

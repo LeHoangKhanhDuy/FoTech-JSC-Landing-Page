@@ -16,7 +16,7 @@ export function WebDesignTypes({ onConsult }: WebDesignTypesProps) {
       <div className="relative mx-auto max-w-[1320px]">
         <div className="grid gap-5 lg:grid-cols-[1fr_0.75fr] lg:items-end">
           <SectionHeading eyebrow="Các loại website" title="Chúng tôi có thể giúp gì cho bạn?" align="left" />
-          <p className="max-w-xl pb-1 text-sm leading-7 text-slate-600 lg:justify-self-end">Từ trang giới thiệu đến cửa hàng trực tuyến hay hệ thống nghiệp vụ riêng, cùng chọn giải pháp phù hợp với nhu cầu thực tế.</p>
+          <p className="max-w-xl pb-1 text-sm leading-7 text-slate-600 lg:justify-self-end">Từ trang giới thiệu đến hệ thống nghiệp vụ riêng, cùng chọn giải pháp phù hợp với nhu cầu thực tế.</p>
         </div>
         <div className="mt-10 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {webDesignTypes.map((type, index) => (

@@ -39,14 +39,9 @@ const FOOTER_SECTIONS: FooterSection[] = [
       { label: "Bảng giá thiết kế", to: "/app/webdesign" },
       { label: "FoHRM (Quản trị Nhân sự)", to: "/app/fohrm" },
       {
-        label: "Troo.vn (Tìm & Quản lý Trọ)",
-        href: "/?service=troovn#solutions",
-      },
-      {
         label: "FoMed (Quản lý Phòng khám)",
         to: "/app/fomed",
       },
-      { label: "FoCode (Sàn TMĐT)", href: "/?service=focode#solutions" },
     ],
   },
   {
