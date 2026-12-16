@@ -14,7 +14,6 @@ const productLinks = [
   { label: "Câu hỏi thường gặp", href: "/#faq" },
   { label: "Dùng thử miễn phí", href: "/app/fomed#hero" },
   { label: "Liên hệ tư vấn", href: "/app/fomed#contact" },
-  { label: "FoSales | Bán hàng tại quầy", href: "/app/fosales" },
 ];
 
 const resourceLinks = [
