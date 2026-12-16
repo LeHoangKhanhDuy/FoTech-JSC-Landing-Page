@@ -6,7 +6,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const isFoHRM = location.pathname.startsWith('/app/fohrm');
   const isFoMed = location.pathname.startsWith('/app/fomed');
-  const isLightOnly = isFoMed || /^\/(?:app\/)?webdesign\/?$/i.test(location.pathname);
+  const isFoSales = location.pathname.startsWith('/app/fosales');
+  const isLightOnly = isFoMed || isFoSales || /^\/(?:app\/)?webdesign\/?$/i.test(location.pathname);
   const [fotechTheme, setFoTechTheme] = useState<Theme>(() => {
     if (typeof window !== 'undefined') {
       const stored =
@@ -30,7 +31,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useLayoutEffect(() => {
     const root = document.documentElement;
-    root.dataset.product = isFoMed ? 'fomed' : isFoHRM ? 'fohrm' : 'fotech';
+    root.dataset.product = isFoSales ? 'fosales' : isFoMed ? 'fomed' : isFoHRM ? 'fohrm' : 'fotech';
     if (theme === 'dark') {
       root.classList.add('dark');
     } else {
@@ -42,7 +43,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem('fotech-theme', theme);
       localStorage.setItem('fotalent-theme', theme);
     }
-  }, [theme, isFoHRM, isFoMed, isLightOnly]);
+  }, [theme, isFoHRM, isFoMed, isFoSales, isLightOnly]);
 
   const toggleTheme = useCallback(() => {
     if (isFoHRM) {

@@ -51,7 +51,7 @@ export const integrationFeatureData: IntegrationFeatureData = {
       y: 70,
       status: "active",
       description:
-        "Chuẩn hóa quy trình vận hành chuỗi dịch vụ, phòng khám (FoMed).",
+        "Chuẩn hóa quy trình vận hành phòng khám (FoMed) và bán hàng tại quầy (FoSales).",
     },
     {
       id: "communications",

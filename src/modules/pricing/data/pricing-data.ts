@@ -92,6 +92,23 @@ export const servicesTabData: ServiceTabItemData[] = [
     previewType: "fomed",
   },
   {
+    id: "fosales",
+    tabLabel: "Bán hàng POS",
+    title: "Phần mềm bán hàng tại quầy (FoSales)",
+    subtitle: "Từ lúc quét sản phẩm đến khi trả tiền thừa, thu ngân thao tác trên một màn hình.",
+    bullets: [
+      "Mở nhiều hóa đơn song song và tự lưu nháp trong trình duyệt",
+      "Tìm theo tên, SKU hoặc quét mã vạch, kiểm tra cảnh báo tồn kho",
+      "Chọn khách thành viên, thêm ghi chú và giảm giá theo số tiền hoặc phần trăm",
+      "Nhận tiền mặt, chuyển khoản QR, thẻ hoặc ví điện tử",
+    ],
+    brands: [],
+    buttonText: "Khám phá FoSales",
+    href: "/app/fosales",
+    badge: "FoSales POS",
+    previewType: "fosales",
+  },
+  {
     id: "custom",
     tabLabel: "Custom",
     title: "Phát triển Phần mềm Đặc thù (Custom App)",

@@ -1,5 +1,7 @@
+import type { ContactModalType } from "@/modules/contact/types";
 import type { ComponentType } from "react";
-import { Users, Stethoscope } from "lucide-react";
+import { Users, Stethoscope, ShoppingBasket } from "lucide-react";
+import FoSalesLogo from "@/assets/fosales/FoSale_Logo.webp";
 import FoMedLogo from "@/assets/fomed/FoMed_Logo.webp";
 
 export interface EcosystemProduct {
@@ -23,6 +25,8 @@ export interface NavbarPageConfig {
   navLinks: NavLinkItem[];
   showProducts: boolean;
   ctaLabel: string;
+  contactType?: ContactModalType;
+  menuClass?: string;
   logoSrc?: string;
   accentTextClass: string;
   accentHex: string;
@@ -92,6 +96,32 @@ const PRODUCT_NAVBAR_CONFIGS: Record<string, NavbarPageConfig> = {
     ctaClass: "bg-blue-600 hover:bg-blue-500 shadow-blue-600/30",
     navLinkClass: "text-sm font-semibold transition-colors text-slate-700 hover:text-blue-600 dark:text-slate-200 dark:hover:text-white",
     productId: "fohrm",
+    contactType: "trial",
+  },
+  "/app/fosales": {
+    brandName: "FoSales",
+    tagline: "Bán hàng tại quầy",
+    homePath: "/app/fosales#hero",
+    navLinks: [
+      { label: "Giới thiệu", href: "/app/fosales#hero" },
+      { label: "Tính năng", href: "/app/fosales#features" },
+      { label: "Quy trình", href: "/app/fosales#workflow" },
+      { label: "Phím tắt", href: "/app/fosales#shortcuts" },
+      { label: "Bảng giá", href: "/app/fosales#pricing" },
+      { label: "FAQ", href: "/app/fosales#faq" },
+    ],
+    showProducts: false,
+    ctaLabel: "Đặt lịch demo",
+    logoSrc: FoSalesLogo,
+    accentTextClass: "text-[#C34B05]",
+    accentHex: "#EC5F0A",
+    accentHoverHex: "#C34B05",
+    accentSoftHex: "rgba(236, 95, 10, 0.2)",
+    ctaClass: "bg-[#EC5F0A] hover:bg-[#C34B05] shadow-orange-600/20",
+    navLinkClass: "text-sm font-semibold text-slate-700 transition-colors hover:text-orange-700",
+    productId: "fosales",
+    contactType: "demo",
+    menuClass: "bg-linear-[150deg,#ffead9f5,#ffffffef] [&_a:hover]:text-orange-700 [&_a:focus-visible]:text-orange-700",
   },
   "/app/fomed": {
     brandName: "FoMed",
@@ -113,6 +143,8 @@ const PRODUCT_NAVBAR_CONFIGS: Record<string, NavbarPageConfig> = {
     ctaClass: "bg-[#047857] hover:bg-[#059669] shadow-[#047857]/25",
     navLinkClass: "text-sm font-semibold transition-colors text-slate-700 hover:text-[#047857] dark:text-slate-200 dark:hover:text-[#2DD4BF]",
     productId: "fomed",
+    contactType: "trial",
+    menuClass: "bg-linear-[150deg,#dff9f3f5,#ffffffef] [&_a:hover]:text-emerald-700 [&_a:focus-visible]:text-emerald-700",
   },
 };
 
@@ -140,6 +172,14 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
     icon: Stethoscope,
     color: "bg-[#0B4F4A]",
     link: "/app/fomed",
+  },
+  {
+    name: "FoSales",
+    tagline: "Bán hàng tại quầy",
+    desc: "Lập hóa đơn, quét mã vạch và thanh toán trên web",
+    icon: ShoppingBasket,
+    color: "bg-[#EC5F0A]",
+    link: "/app/fosales",
   },
 ];
 

@@ -26,6 +26,8 @@ const products = [
     features: ["Chấm công FaceID", "Phân ca làm việc", "Tính lương tự động", "Trợ lý FINA AI"] },
   { title: "FoMed | Quản lý phòng khám", href: "/app/fomed", section: "#features",
     features: ["Đặt lịch khám", "Quản lý bệnh nhân", "Bệnh án điện tử", "Kho thuốc & kê đơn"] },
+  { title: "FoSales | Bán hàng tại quầy", href: "/app/fosales", section: "#features",
+    features: ["Hóa đơn song song", "Quét mã vạch", "Khách hàng thành viên", "Thanh toán tại quầy"] },
 ];
 
 const links = [
@@ -34,8 +36,8 @@ const links = [
    ["Quy trình triển khai", "/#why-trust"], ["Tích hợp hệ thống", "/#integrations"]],
   webDesignProjects.map(({ title, href }) => [title, href]),
   [["Quản trị nhân sự", "/app/fohrm#pricing"], ["Quản lý phòng khám", "/app/fomed#pricing"],
-   ["Thiết kế website", "/app/webdesign#pricing"]],
-  [["FoTech Solutions", "/#faq"], ["FoHRM", "/app/fohrm#faq"], ["Thiết kế website", "/app/webdesign#faq"]],
+   ["Bán hàng tại quầy", "/app/fosales#pricing"], ["Thiết kế website", "/app/webdesign#pricing"]],
+  [["FoTech Solutions", "/#faq"], ["FoHRM", "/app/fohrm#faq"], ["FoSales", "/app/fosales#faq"], ["Thiết kế website", "/app/webdesign#faq"]],
 ];
 
 function MenuContent({ index }: { index: number }) {
@@ -119,9 +121,7 @@ export default function HomeMenu({ config, onConsult }: HomeMenuProps) {
       <nav data-product={config.productId} ref={nav} className={cn(
           "pointer-events-auto mx-auto max-w-[1120px] rounded-[26px] border border-white/80 text-[#202328] shadow-[0_12px_32px_#142d481c,0_3px_6px_#09203812] backdrop-blur-xl lg:rounded-[34px] [&_button]:cursor-pointer",
           "dark:border-white/15 dark:bg-linear-[155deg,#112840f7,#0b1426f5] dark:text-slate-100 dark:[&_a:hover]:text-sky-300",
-          config.productId === "fomed"
-            ? "bg-linear-[150deg,#dff9f3f5,#ffffffef] [&_a:hover]:text-emerald-700 [&_a:focus-visible]:text-emerald-700"
-            : "bg-linear-[165deg,#e3f5fff2,#ffffffeb] [&_a:hover]:text-[#0877ea] [&_a:focus-visible]:text-[#0877ea]"
+          config.menuClass ?? "bg-linear-[165deg,#e3f5fff2,#ffffffeb] [&_a:hover]:text-[#0877ea] [&_a:focus-visible]:text-[#0877ea]"
         )} aria-label="Điều hướng chính"
         onMouseEnter={() => window.clearTimeout(timer.current)}
         onMouseLeave={() => {

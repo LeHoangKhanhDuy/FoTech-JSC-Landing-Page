@@ -1,16 +1,19 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { faqData } from '@/modules/cta/data/faqData';
 import FAQItem from '@/modules/cta/components/FAQItem';
-import ContactModal from '@/modules/contact/components/ContactModal';
+import type { FAQItemData } from '@/modules/cta/types/faqTypes';
 import { useCtaAnimation } from '@/modules/cta/hooks/useCtaAnimation';
 
-export default function CtaSection() {
-  const [modalState, setModalState] = useState<{
-    isOpen: boolean;
-    type: 'demo' | 'trial' | 'consulting';
-  }>({ isOpen: false, type: 'consulting' });
+const ContactModal = lazy(() => import('@/modules/contact/components/ContactModal'));
 
-  const [openId, setOpenId] = useState<string | null>(faqData.items[0]?.id || null);
+interface CtaSectionProps {
+  items?: FAQItemData[];
+  onContact?: () => void;
+}
+
+export default function CtaSection({ items = faqData.items, onContact }: CtaSectionProps) {
+  const [isOpen, setOpen] = useState(false);
+  const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
   const { sectionRef, isInView } = useCtaAnimation();
 
   const handleToggle = (id: string) => {
@@ -42,8 +45,8 @@ export default function CtaSection() {
             <span>{faqData.subtitle} </span>
             <button
               type="button"
-              onClick={() => setModalState({ isOpen: true, type: 'consulting' })}
-              className="font-bold text-slate-900 dark:text-white underline underline-offset-4 decoration-blue-500/80 hover:text-blue-600 dark:hover:text-blue-400 hover:decoration-blue-600 transition-colors inline-flex items-center gap-1 cursor-pointer"
+              onClick={onContact ?? (() => setOpen(true))}
+              className="font-bold text-slate-900 dark:text-white underline underline-offset-4 decoration-[var(--faq-accent,var(--color-blue-500))]/80 hover:text-[var(--faq-accent,var(--color-blue-600))] dark:hover:text-blue-400 hover:decoration-[var(--faq-accent,var(--color-blue-600))] transition-colors inline-flex items-center gap-1 cursor-pointer"
             >
               <span>{faqData.ctaText}</span>
               <span aria-hidden="true">&rarr;</span>
@@ -52,7 +55,7 @@ export default function CtaSection() {
         </div>
 
         <div className="max-w-3xl mx-auto space-y-3 sm:space-y-3.5">
-          {faqData.items.map((item, idx) => (
+          {items.map((item, idx) => (
             <FAQItem
               key={isInView ? `${item.id}-in` : `${item.id}-out`}
               item={item}
@@ -70,11 +73,11 @@ export default function CtaSection() {
         </div>
       </div>
 
-      <ContactModal
-        isOpen={modalState.isOpen}
-        onClose={() => setModalState({ ...modalState, isOpen: false })}
-        type={modalState.type}
-      />
+      {isOpen && (
+        <Suspense fallback={null}>
+          <ContactModal isOpen onClose={() => setOpen(false)} type="consulting" />
+        </Suspense>
+      )}
     </section>
   );
 }

@@ -10,6 +10,7 @@ export interface ContactModalProps {
   type?: ContactModalType;
   initialEmail?: string;
   defaultProductId?: string;
+  planName?: string;
 }
 
 

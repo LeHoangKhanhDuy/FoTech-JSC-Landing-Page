@@ -1,56 +1,20 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" class="data-[product=fosales]:[scrollbar-color:#EC5F0A_#fff7ed]! data-[product=fosales]:[&::-webkit-scrollbar-thumb]:bg-[#EC5F0A]! data-[product=fosales]:[&::-webkit-scrollbar-track]:bg-[#fff7ed]!">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FoTech Solutions | Hệ sinh thái giải pháp công nghệ</title>
-    <meta
-      name="description"
-      content="FoTech Solutions phát triển hệ sinh thái công nghệ gồm FoHRM và FoMed. Cung cấp giải pháp quản lý, chuyển đổi số và thiết kế website cho doanh nghiệp."
-    />
-    <meta
-      name="keywords"
-      content="FoTech Solutions, FoHRM, Quản trị nhân sự AI, Chuyển đổi số doanh nghiệp, phần mềm tính lương tự động, ERP Việt Nam, FoMed, HR Tech 2026"
-    />
+    <link rel="stylesheet" href="/src/styles/global.css" />
     <meta name="author" content="FoTech Solutions" />
     <meta
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="canonical" href="https://www.fotech.solutions/" />
     <link rel="icon" type="image/png" href="/FINA_Logo.png" />
     <link rel="apple-touch-icon" href="/FINA_Logo.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.fotech.solutions/" />
-    <meta
-      property="og:title"
-      content="FoTech Solutions | Hệ sinh thái giải pháp công nghệ"
-    />
-    <meta
-      property="og:description"
-      content="Khám phá hệ sinh thái FoTech Solutions: FoHRM và FoMed. Giải pháp công nghệ hỗ trợ doanh nghiệp vận hành hiệu quả."
-    />
-    <meta property="og:image" content="https://www.fotech.solutions/fotech-og-image.png" />
-    <meta
-      property="og:image:alt"
-      content="FoTech Solutions - Hệ sinh thái giải pháp công nghệ"
-    />
-    <meta property="og:image:width" content="1672" />
-    <meta property="og:image:height" content="941" />
     <meta property="og:site_name" content="FoTech Solutions" />
     <meta property="og:locale" content="vi_VN" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="FoTech Solutions | Hệ sinh thái giải pháp công nghệ"
-    />
-    <meta
-      name="twitter:description"
-      content="FoTech Solutions phát triển hệ sinh thái công nghệ gồm FoHRM và FoMed. Cung cấp giải pháp quản lý, chuyển đổi số và thiết kế website cho doanh nghiệp."
-    />
-    <meta name="twitter:image" content="https://www.fotech.solutions/fotech-og-image.png" />
     <meta name="twitter:site" content="@FoTechVN" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -79,7 +43,7 @@
           document.documentElement.classList.add("dark");
           return;
         }
-        if (/^\/(?:app\/)?webdesign\/?$/i.test(window.location.pathname)) return;
+        if (/^\/(?:app\/)?(?:webdesign|fosales)\/?$/i.test(window.location.pathname)) return;
         if (window.location.pathname.startsWith("/app/fomed")) {
           if (localStorage.getItem("fomed-theme") === "dark") {
             document.documentElement.classList.add("dark");
@@ -106,7 +70,6 @@
             "@type": "Organization",
             "@id": "https://www.fotech.solutions/#organization",
             "name": "FoTech Solutions",
-            "alternateName": "FoTech Solutions",
             "url": "https://www.fotech.solutions/",
             "logo": {
               "@type": "ImageObject",
@@ -115,7 +78,7 @@
             },
             "contactPoint": {
               "@type": "ContactPoint",
-              "telephone": "+84-901-234-567",
+              "email": "contact@fotech.solutions",
               "contactType": "customer support",
               "areaServed": "VN",
               "availableLanguage": ["Vietnamese", "English"]
@@ -123,8 +86,7 @@
             "address": {
               "@type": "PostalAddress",
               "addressCountry": "VN",
-              "addressLocality": "Hồ Chí Minh",
-              "streetAddress": "Việt Nam"
+              "addressLocality": "Hồ Chí Minh"
             }
           },
           {

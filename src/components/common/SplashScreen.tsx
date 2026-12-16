@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import FoMedLogo from "@/assets/fomed/FoMed_Logo.webp";
+import { getNavbarPageConfig } from "@/components/layout/navbar/navbarData";
 
 const STORAGE_KEY = "fotech_splash_seen";
 const DURATION_MS = 3000;
@@ -8,7 +8,8 @@ const FADE_OUT_MS = 350;
 
 export default function SplashScreen() {
   const { pathname } = useLocation();
-  const isFoMedPage = pathname === "/app/fomed" || pathname.startsWith("/app/fomed/");
+  const { logoSrc, brandName, productId } = getNavbarPageConfig(pathname);
+  const isFoMedPage = productId === "fomed";
   const [isVisible, setIsVisible] = useState(() => {
     if (typeof window === "undefined") return false;
     const params = new URLSearchParams(window.location.search);
@@ -62,8 +63,8 @@ export default function SplashScreen() {
       <div className="relative z-10 flex flex-col items-center">
         <div className="flex h-20 w-20 items-center justify-center sm:h-24 sm:w-24">
           <img
-            src={isFoMedPage ? FoMedLogo : "/FINA_Logo.png"}
-            alt={isFoMedPage ? "FoMed Logo" : "FoTech Solutions Logo"}
+            src={logoSrc ?? "/FINA_Logo.png"}
+            alt={logoSrc ? brandName : "FoTech Solutions Logo"}
             className="h-full w-full object-contain"
           />
         </div>
@@ -80,7 +81,7 @@ export default function SplashScreen() {
           >
             <div
               className={`h-full rounded-full transition-all ease-linear ${
-                isFoMedPage ? "bg-[#047857]" : "bg-blue-600 dark:bg-blue-500"
+                productId === "fosales" ? "bg-[#EC5F0A]" : isFoMedPage ? "bg-[#047857]" : "bg-blue-600 dark:bg-blue-500"
               }`}
               style={{
                 width: `${progress}%`,
