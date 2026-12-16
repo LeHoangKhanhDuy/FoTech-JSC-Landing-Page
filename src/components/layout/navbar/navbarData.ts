@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import { Users, Stethoscope } from "lucide-react";
-import FoMedLogo from "@/assets/fomed/FoMed_Logo.png";
+import FoMedLogo from "@/assets/fomed/FoMed_Logo.webp";
 
 export interface EcosystemProduct {
   name: string;

@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import ScrollToTopOnNavigate from '@/components/common/ScrollToTopOnNavigate';
-import FoMedLogo from '@/assets/fomed/FoMed_Logo.png';
+import FoMedLogo from '@/assets/fomed/FoMed_Logo.webp';
 
 function RouteFavicon() {
   const { pathname } = useLocation();
@@ -12,7 +12,7 @@ function RouteFavicon() {
 
     const isFoMedPage = pathname === '/app/fomed' || pathname.startsWith('/app/fomed/');
     favicon.href = isFoMedPage ? FoMedLogo : '/FINA_Logo.png';
-    favicon.type = 'image/png';
+    favicon.type = isFoMedPage ? 'image/webp' : 'image/png';
   }, [pathname]);
 
   return null;
