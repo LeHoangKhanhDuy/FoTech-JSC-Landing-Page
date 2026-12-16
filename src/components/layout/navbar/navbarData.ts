@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
-import { Users, Stethoscope, ShoppingBag, Home } from "lucide-react";
-import FoMedLogo from "@/assets/fomed/FoMed_Logo.png";
+import { Users, Stethoscope } from "lucide-react";
+import FoMedLogo from "@/assets/fomed/FoMed_Logo.webp";
 
 export interface EcosystemProduct {
   name: string;
@@ -140,22 +140,6 @@ export const ECOSYSTEM_PRODUCTS: EcosystemProduct[] = [
     icon: Stethoscope,
     color: "bg-[#0B4F4A]",
     link: "/app/fomed",
-  },
-  {
-    name: "FoCode",
-    tagline: "Sàn Thương mại Source Code",
-    desc: "Chợ mua bán Source Code Web & Ứng dụng",
-    icon: ShoppingBag,
-    color: "bg-[#F97316]",
-    link: "/?service=focode#solutions",
-  },
-  {
-    name: "Troo.vn",
-    tagline: "Nền tảng Tìm & Quản lý Trọ",
-    desc: "Kết nối phòng trọ chính chủ & hợp đồng điện tử",
-    icon: Home,
-    color: "bg-[#F59E0B]",
-    link: "/?service=troovn#solutions",
   },
 ];
 

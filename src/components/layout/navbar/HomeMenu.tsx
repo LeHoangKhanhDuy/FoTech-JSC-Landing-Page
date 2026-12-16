@@ -26,10 +26,6 @@ const products = [
     features: ["Chấm công FaceID", "Phân ca làm việc", "Tính lương tự động", "Trợ lý FINA AI"] },
   { title: "FoMed | Quản lý phòng khám", href: "/app/fomed", section: "#features",
     features: ["Đặt lịch khám", "Quản lý bệnh nhân", "Bệnh án điện tử", "Kho thuốc & kê đơn"] },
-  { title: "Troo.vn | Trọ & căn hộ", href: "/?service=troovn#solutions", section: "",
-    features: ["Tìm phòng trọ", "Hợp đồng điện tử", "Hóa đơn điện nước", "Thanh toán VietQR"] },
-  { title: "FoCode | Sàn mã nguồn", href: "/?service=focode#solutions", section: "",
-    features: ["Mã nguồn website", "Ứng dụng di động", "UI Kit", "Hỗ trợ cài đặt"] },
 ];
 
 const links = [

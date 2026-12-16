@@ -1,4 +1,4 @@
-import { Users, Stethoscope, ShoppingBag, Home, Building2, ShieldCheck, Activity, Layers, Code2 } from 'lucide-react';
+import { Users, Stethoscope, Building2, ShieldCheck, Activity } from 'lucide-react';
 import { EcosystemProduct } from '@/modules/ecosystem/types';
 
 export const ecosystemProducts: EcosystemProduct[] = [
@@ -70,75 +70,6 @@ export const ecosystemProducts: EcosystemProduct[] = [
     cta: {
       label: 'Tìm hiểu FoMed',
       link: '/app/fomed',
-      modalType: 'demo',
-    },
-  },
-  {
-    id: 'focode',
-    name: 'FoCode',
-    badge: 'Code Marketplace',
-    subtitle: 'Sàn Thương mại Điện tử Bán Source Code & Phần mềm',
-    description: 'Sàn thương mại điện tử chuyên nghiệp cung cấp kho Source Code mẫu, Web App, Mobile App đóng gói sẵn và Template UI/UX cao cấp, giúp lập trình viên và doanh nghiệp tiết kiệm 80% thời gian phát triển.',
-    icon: ShoppingBag,
-    theme: {
-      iconBg: 'bg-[#F97316] shadow-orange-500/25 text-white',
-      badgeStyle: 'bg-orange-100 text-orange-800 border-orange-200 dark:bg-orange-500/15 dark:text-orange-300 dark:border-orange-500/20',
-      cardBorderHover: 'hover:border-orange-500/50 hover:shadow-orange-500/10 border-orange-500/20',
-      subtitleColor: 'text-orange-700 dark:text-orange-300',
-      checkIconColor: 'text-orange-700 dark:text-orange-300',
-      statIconColor: 'text-orange-700 dark:text-orange-300',
-      btnStyle: 'border-orange-500/40 text-orange-800 hover:bg-orange-50 dark:border-orange-500/40 dark:text-orange-300 dark:hover:bg-orange-500/10',
-    },
-    features: [
-      'Kho 1,000+ Source Code Web & App xác thực 100%',
-      'Tự động bàn giao mã nguồn trọn gói ngay 1-click',
-      'Kiểm duyệt 100% không mã độc & có tài liệu chi tiết',
-    ],
-    stats: {
-      value1: '1,000+',
-      label1: 'Source Code chất lượng',
-      stat1Icon: Code2,
-      value2: '80%',
-      label2: 'Tiết kiệm thời gian',
-      stat2Icon: Layers,
-    },
-    cta: {
-      label: 'Khám phá FoCode',
-      modalType: 'consulting',
-    },
-  },
-  {
-    id: 'troovn',
-    name: 'Troo.vn',
-    badge: 'PropTech & Housing',
-    subtitle: 'Hệ thống Tìm kiếm & Quản lý Thuê Trọ Thông minh',
-    description: 'Nền tảng kết nối chủ nhà trọ và người tìm phòng, xác thực thông tin chính chủ, hỗ trợ tìm phòng trọ ưng ý theo vị trí, ngân sách và ký hợp đồng điện tử.',
-    icon: Home,
-    theme: {
-      iconBg: 'bg-[#F59E0B] text-slate-950 shadow-[#F59E0B]/30 dark:bg-[#F59E0B] dark:text-slate-950',
-      badgeStyle: 'bg-[#F59E0B]/15 text-[#92400E] border-[#F59E0B]/40 dark:bg-[#F59E0B]/15 dark:text-[#FBBF24] dark:border-[#F59E0B]/30',
-      cardBorderHover: 'hover:border-[#F59E0B]/80 hover:shadow-[#F59E0B]/15 border-[#F59E0B]/40',
-      subtitleColor: 'text-[#B45309] dark:text-[#FBBF24]',
-      checkIconColor: 'text-[#B45309] dark:text-[#FBBF24]',
-      statIconColor: 'text-[#B45309] dark:text-[#FBBF24]',
-      btnStyle: 'border-[#F59E0B]/60 text-[#92400E] hover:bg-[#F59E0B]/10 dark:border-[#F59E0B]/60 dark:text-[#FBBF24] dark:hover:bg-[#F59E0B]/10',
-      featureBgStyle: 'border-[#F59E0B]/30 bg-[#F59E0B]/10 dark:border-[#F59E0B]/20 dark:bg-[#F59E0B]/5',
-    },
-    features: [
-      'Tìm kiếm phòng trọ chính chủ xác thực AI',
-      'Đặt lịch xem phòng & Ký hợp đồng điện tử',
-      'Quản lý điện nước, phòng trọ & Thu hộ tiền nhà',
-    ],
-    stats: {
-      value1: '50,000+',
-      label1: 'Phòng trọ khả dụng',
-      stat1Icon: Home,
-      value2: '100%',
-      label2: 'Phòng xác thực',
-      stat2Icon: ShieldCheck,
-    },
-    cta: {
-      label: 'Trải nghiệm Troo.vn',
       modalType: 'demo',
     },
   },

@@ -69,27 +69,6 @@ export const servicesTabData: ServiceTabItemData[] = [
     previewType: "fohrm",
   },
   {
-    id: "troovn",
-    tabLabel: "Trọ & Căn hộ",
-    title: "Nền tảng Quản lý Trọ & Căn hộ (Troo.vn)",
-    subtitle:
-      "Giải pháp PropTech giúp số hóa toàn diện quy trình vận hành chuỗi phòng trọ, căn hộ dịch vụ.",
-    bullets: [
-      "Tìm kiếm thông minh với 100% tin đăng được đồng bộ trạng thái phòng trống thực tế",
-      "Số hóa hợp đồng thuê nhà, hỗ trợ ký kết điện tử an toàn và lưu trữ chuẩn pháp lý",
-      "Tự động chốt chỉ số điện nước, tính toán chi phí và gửi hóa đơn tự động qua Zalo",
-      "Tích hợp thanh toán VietQR, tự động gạch nợ và đối soát doanh thu chặt chẽ",
-    ],
-    brands: [
-      tech.react,
-      tech.laravel,
-      tech.php,
-    ],
-    buttonText: "Khám phá Troo.vn",
-    badge: "Troo.vn PropTech Platform",
-    previewType: "troovn",
-  },
-  {
     id: "fomed",
     tabLabel: "Quản lý Phòng khám",
     title: "Nền tảng Quản lý Phòng khám (FoMed)",
@@ -111,28 +90,6 @@ export const servicesTabData: ServiceTabItemData[] = [
     href: "/app/fomed",
     badge: "FoMed Healthcare EMR",
     previewType: "fomed",
-  },
-  {
-    id: "focode",
-    tabLabel: "Sàn TMĐT",
-    title: "Nền tảng Giao dịch Mã nguồn (FoCode)",
-    subtitle:
-      "Hệ sinh thái cung cấp Source Code, Mobile App & UI Kit chất lượng cao cho cộng đồng lập trình.",
-    bullets: [
-      "Kho tài nguyên đa dạng, 100% mã nguồn trải qua kiểm duyệt kỹ thuật nghiêm ngặt",
-      "Hệ thống thanh toán tự động, bàn giao toàn vẹn mã nguồn và tài liệu chỉ với 1-click",
-      "Cam kết kiến trúc Clean Code, chuẩn hóa cấu trúc giúp dễ dàng mở rộng và tùy biến",
-      "Chính sách bảo hành minh bạch, đội ngũ kỹ thuật đồng hành hỗ trợ cài đặt tận tình",
-    ],
-    brands: [
-      tech.react,
-      tech.ts,
-      tech.laravel,
-      tech.php,
-    ],
-    buttonText: "Truy cập FoCode",
-    badge: "FoCode Marketplace",
-    previewType: "focode",
   },
   {
     id: "custom",

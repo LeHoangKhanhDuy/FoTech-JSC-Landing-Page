@@ -12,7 +12,7 @@ export const howItWorksSteps: HowItWorksStepItem[] = [
     number: "02",
     title: "Tự động hóa & Kiểm định hệ thống",
     description:
-      "Cấu hình các phân hệ giải pháp (FoHRM, FoMed, FoCode, Web B2B), thiết lập bảo mật WAF đa tầng và kiểm duyệt dữ liệu tự động.",
+      "Cấu hình các phân hệ giải pháp (FoHRM, FoMed, Web B2B), thiết lập bảo mật WAF đa tầng và kiểm duyệt dữ liệu tự động.",
     tag: "Tự động hóa 100%",
   },
   {

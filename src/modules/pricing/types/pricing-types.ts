@@ -1,4 +1,4 @@
-export type ServiceId = 'website' | 'fohrm' | 'troovn' | 'fomed' | 'focode' | 'custom';
+export type ServiceId = 'website' | 'fohrm' | 'fomed' | 'custom';
 
 export interface ServicePartnerBrand {
   name: string;
@@ -18,5 +18,5 @@ export interface ServiceTabItemData {
   buttonText: string;
   href?: string;
   badge: string;
-  previewType: 'website' | 'fohrm' | 'troovn' | 'fomed' | 'focode' | 'custom';
+  previewType: ServiceId;
 }

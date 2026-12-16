@@ -99,7 +99,7 @@ export const webDesignProjects = [
 
 export const webDesignTypes = [
   { title: "Website doanh nghiệp", description: "Giới thiệu công ty, sản phẩm và dịch vụ.", image: screenIcon, alt: "Website doanh nghiệp" },
-  { title: "Website bán hàng", description: "Danh mục sản phẩm và trải nghiệm đặt mua.", image: targetIcon, alt: "Website bán hàng" },
+  { title: "Landing page", description: "Giới thiệu sản phẩm và tiếp nhận đăng ký tư vấn.", image: targetIcon, alt: "Landing page" },
   { title: "Website dịch vụ", description: "Đặt lịch, tư vấn và chăm sóc khách hàng.", image: chatIcon, alt: "Website dịch vụ" },
   { title: "Website giáo dục", description: "Khóa học, tài liệu và thông tin học viên.", image: ideaIcon, alt: "Website giáo dục" },
   { title: "Website y tế", description: "Đặt lịch khám và giới thiệu dịch vụ chăm sóc.", image: shieldIcon, alt: "Website y tế" },

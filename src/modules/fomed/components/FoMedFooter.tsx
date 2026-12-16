@@ -4,7 +4,7 @@ import {
   Mail,
   MapPin,
 } from "lucide-react";
-import FoMedLogo from "@/assets/fomed/FoMed_Logo.png";
+import FoMedLogo from "@/assets/fomed/FoMed_Logo.webp";
 import FoMedFooterBackground from "@/assets/fomed/FoMed_Footer.png";
 import Reveal from "@/components/ui/Reveal";
 
