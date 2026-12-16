@@ -1,4 +1,4 @@
-export type ServiceId = 'website' | 'fohrm' | 'fomed' | 'custom';
+export type ServiceId = 'website' | 'fohrm' | 'fomed' | 'fosales' | 'custom';
 
 export interface ServicePartnerBrand {
   name: string;

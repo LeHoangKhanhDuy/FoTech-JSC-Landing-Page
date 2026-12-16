@@ -24,7 +24,7 @@ function FAQItem({
       style={style ?? { animationDelay: `${delayIndex * 0.05}s` }}
       className={`group rounded-2xl border transition-all duration-300 overflow-hidden ${
         isOpen
-          ? 'border-blue-500/40 bg-white shadow-md shadow-blue-500/5 dark:border-white/20 dark:bg-white/[0.06] dark:shadow-xl dark:shadow-blue-950/20'
+          ? 'border-[color:var(--faq-accent,var(--color-blue-500))]/40 bg-white shadow-md shadow-[color:var(--faq-accent,var(--color-blue-500))]/5 dark:border-white/20 dark:bg-white/[0.06] dark:shadow-xl dark:shadow-blue-950/20'
           : 'border-slate-200/90 bg-slate-50/70 hover:border-slate-300 hover:bg-slate-100/70 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/20 dark:hover:bg-white/[0.05]'
       } ${className}`}
     >
@@ -38,7 +38,7 @@ function FAQItem({
           className={`text-sm sm:text-base font-semibold leading-snug transition-colors duration-200 ${
             isOpen
               ? 'text-slate-900 dark:text-white font-bold'
-              : 'text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-white'
+              : 'text-slate-800 dark:text-slate-200 group-hover:text-[color:var(--faq-accent,var(--color-blue-600))] dark:group-hover:text-white'
           }`}
         >
           {item.question}
@@ -60,6 +60,7 @@ function FAQItem({
       </button>
 
       <div
+        aria-hidden={!isOpen}
         className={`grid transition-all duration-300 ease-in-out ${
           isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
         }`}

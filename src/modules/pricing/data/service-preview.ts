@@ -1,5 +1,6 @@
 import { ComponentType } from 'react';
 import {
+  ShoppingBasket,
   Globe,
   Users,
   CheckCircle2,
@@ -114,6 +115,24 @@ export const SERVICE_PREVIEW_CONFIGS: Record<ServiceId, ServicePreviewConfigItem
         value: 'Chính xác 100%',
         colorClass: 'text-[#0B4F4A] dark:text-[#76D7CC]',
       },
+    ],
+  },
+  fosales: {
+    gradient: 'from-orange-50 to-orange-100/60 border-orange-200 dark:from-orange-950/40 dark:to-slate-900/80',
+    icon: ShoppingBasket,
+    iconColor: 'text-[#EC5F0A]',
+    title: 'FoSales POS',
+    badge: 'Tại quầy',
+    badgeClass: 'bg-orange-100 text-orange-800 border-orange-200',
+    indicator: {
+      type: 'detail',
+      detailTitle: 'Hóa đơn mẫu',
+      detailValue: '110.000đ',
+      detailIcon: ShoppingBasket,
+    },
+    stats: [
+      { label: 'Tiền khách đưa', value: '200.000đ', colorClass: 'text-orange-700 dark:text-orange-300' },
+      { label: 'Trả lại khách', value: '90.000đ', colorClass: 'text-orange-700 dark:text-orange-300' },
     ],
   },
   custom: {

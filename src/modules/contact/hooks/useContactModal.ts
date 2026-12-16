@@ -18,6 +18,7 @@ interface UseContactModalOptions {
   onClose: () => void;
   initialEmail?: string;
   defaultProductId?: string;
+  planName?: string;
   intent: ContactModalType;
 }
 
@@ -26,6 +27,7 @@ export function useContactModal({
   onClose,
   initialEmail,
   defaultProductId,
+  planName,
   intent,
 }: UseContactModalOptions) {
   const [formData, setFormData] = useState<ContactFormData>(() => ({
@@ -80,7 +82,9 @@ export function useContactModal({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             ...formData,
-            productName,
+            productName: planName && formData.selectedProductId === defaultProductId
+              ? `${productName} · Gói ${planName}`
+              : productName,
             intent,
           }),
         });
@@ -101,7 +105,7 @@ export function useContactModal({
         setIsSubmitting(false);
       }
     },
-    [formData, intent]
+    [formData, intent, defaultProductId, planName]
   );
 
   const handleReset = useCallback(() => {
