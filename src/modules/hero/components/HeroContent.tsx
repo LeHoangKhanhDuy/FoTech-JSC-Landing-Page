@@ -40,8 +40,8 @@ export default function HeroContent({
       </h1>
 
       <p className="mt-4 sm:mt-5 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-        Cung cấp các nền tảng phần mềm mạnh mẽ, tích hợp AI, giúp doanh nghiệp
-        tối ưu vận hành, từ quản trị nhân sự đến quản lý y tế.
+        FoTech Solutions cung cấp FoHRM cho quản trị nhân sự, FoMed cho phòng khám,
+        FoSales cho bán hàng tại quầy và dịch vụ thiết kế website theo yêu cầu.
       </p>
 
       <div className="mt-6 sm:mt-8 flex flex-col items-center justify-center sm:flex-row gap-3.5 w-full sm:w-auto">

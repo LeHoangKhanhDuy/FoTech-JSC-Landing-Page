@@ -11,15 +11,16 @@ import Reveal from "@/components/ui/Reveal";
 const productLinks = [
   { label: "Tính năng", href: "/app/fomed#features" },
   { label: "Bảng giá", href: "/app/fomed#pricing" },
-  { label: "Câu hỏi thường gặp", href: "/app/fomed#contact" },
+  { label: "Câu hỏi thường gặp", href: "/#faq" },
   { label: "Dùng thử miễn phí", href: "/app/fomed#hero" },
   { label: "Liên hệ tư vấn", href: "/app/fomed#contact" },
+  { label: "FoSales | Bán hàng tại quầy", href: "/app/fosales" },
 ];
 
 const resourceLinks = [
   { label: "Hướng dẫn sử dụng", href: "/app/fomed#features" },
   { label: "Tài liệu API", href: "mailto:contact@fotech.solutions?subject=T%C3%A0i%20li%E1%BB%87u%20API%20FoMed" },
-  { label: "Blog - Tin tức", href: "/#blog" },
+  { label: "Giải pháp FoTech Solutions", href: "/#solutions" },
   { label: "Chính sách bảo mật", href: "mailto:contact@fotech.solutions?subject=Ch%C3%ADnh%20s%C3%A1ch%20b%E1%BA%A3o%20m%E1%BA%ADt%20FoMed" },
   { label: "Điều khoản sử dụng", href: "mailto:contact@fotech.solutions?subject=%C4%90i%E1%BB%81u%20kho%E1%BA%A3n%20s%E1%BB%AD%20d%E1%BB%A5ng%20FoMed" },
 ];

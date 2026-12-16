@@ -18,7 +18,7 @@ export default function CorporateNavbar() {
           <ContactModal
             isOpen={isOpen}
             onClose={() => setOpen(false)}
-            type={config.productId === "fohrm" || config.productId === "fomed" ? "trial" : "consulting"}
+            type={config.contactType}
             defaultProductId={config.productId}
           />
         </Suspense>

@@ -45,13 +45,14 @@ const FOOTER_SECTIONS: FooterSection[] = [
         label: "FoMed (Quản lý Phòng khám)",
         to: "/app/fomed",
       },
+      { label: "FoSales (Bán hàng tại quầy)", to: "/app/fosales" },
     ],
   },
   {
     title: "Tài nguyên",
     links: [
       { label: "Câu chuyện khách hàng", href: "/#why-trust" },
-      { label: "Tài liệu API & Docs", href: "/#integrations" },
+      { label: "Tích hợp hệ thống", href: "/#integrations" },
       { label: "Hỏi đáp (FAQ)", href: "/#faq" },
     ],
   },
@@ -89,7 +90,7 @@ export default function CorporateFooter() {
                   },
                   {
                     icon: Linkedin,
-                    href: "https://linkedin.com",
+                    href: "https://www.linkedin.com/company/fotech-solutions/",
                     label: "LinkedIn",
                   },
                 ].map((social, idx) => (

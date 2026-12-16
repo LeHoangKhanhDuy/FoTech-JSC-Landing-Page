@@ -91,7 +91,7 @@ function ServiceTabCard({
             ))}
           </ul>
 
-          <div className="pt-2 border-t border-slate-200 dark:border-slate-800/80">
+          <div hidden={!data.brands.length} className="pt-2 border-t border-slate-200 dark:border-slate-800/80">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-2.5">
               Ngôn ngữ & Frameworks:
             </span>

@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 
 export default function ScrollToTopOnNavigate() {
   const { pathname, hash, key } = useLocation();
-  const sectionVisit = pathname.startsWith("/app/webdesign") && hash ? key : null;
+  const sectionVisit = hash ? key : null;
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
