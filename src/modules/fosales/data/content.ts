@@ -34,9 +34,9 @@ export const features = [
 ];
 
 export const workflow = [
-  { title: "Mở hóa đơn", detail: "Nhấn F4 để tạo đơn mới.", label: "Hóa đơn 1", value: "Quầy 01" },
+  { title: "Mở hóa đơn", detail: "Thao tác nhanh Nhấn F4 để tạo đơn mới.", label: "Hóa đơn 1", value: "Quầy 01" },
   { title: "Thêm sản phẩm", detail: "Quét lần lượt ba món khách chọn.", label: "3 sản phẩm", value: "120.000đ" },
-  { title: "Giảm giá", detail: "Chọn khách Minh Anh và nhập mức giảm.", label: "Thành viên", value: "−10.000đ" },
+  { title: "Giảm giá", detail: "Chọn khách Minh Anh và nhập coupon giảm giá.", label: "Thành viên", value: "−10.000đ" },
   { title: "Trả tiền thừa", detail: "Nhấn F9, chọn tiền mặt và nhập 200.000đ.", label: "Trả lại khách", value: "90.000đ" },
 ];
 

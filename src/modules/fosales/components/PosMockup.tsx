@@ -1,163 +1,107 @@
-import { motion } from "framer-motion";
-import { Check, ChevronDown, LayoutGrid, MousePointer2, Pause, Play, Plus, ScanBarcode, Search, UserRound } from "lucide-react";
-import { demoOrder, usePosDemo } from "../hooks/usePosDemo";
-import logo from "@/assets/fosales/FoSale_Logo.webp";
+import { motion, useTransform, type MotionValue } from "framer-motion";
+import { ChevronLeft, ChevronRight, MousePointer2, Pause, Play } from "lucide-react";
+import { posSteps } from "../data/posDemo";
+import { usePosDemo } from "../hooks/usePosDemo";
 
-const drinks = [
-  { name: "Cà phê sữa", price: 35000, color: "#78462c", base: "#d99358", bg: "bg-[#f8e8d9]" },
-  { name: "Matcha latte", price: 45000, color: "#659345", base: "#c3d48c", bg: "bg-[#e9f1d9]" },
-  { name: "Trà đào", price: 40000, color: "#f68b25", base: "#ffce68", bg: "bg-[#ffecd4]" },
-  { name: "Latte dâu", price: 48000, color: "#df5362", base: "#ffb6ab", bg: "bg-[#fbe4e6]" },
-  { name: "Bạc xỉu", price: 38000, color: "#a66235", base: "#f3cb96", bg: "bg-[#f8efdf]" },
-  { name: "Khoai môn", price: 42000, color: "#8665ab", base: "#d7b5e9", bg: "bg-[#eee8f8]" },
-];
+const ease = [0.22, 1, 0.36, 1] as const;
+const control = "grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-orange-900 transition-colors hover:bg-orange-100 focus-visible:outline-orange-600";
 
-function Drink({ color, base }: (typeof drinks)[number]) {
+function LoginFields({ progress }: { progress: MotionValue<number> }) {
+  const username = useTransform(progress, t => "thu.ngan".slice(0, Math.max(0, Math.floor((t - 0.1) * 30))));
+  const password = useTransform(progress, t => "••••••••".slice(0, Math.max(0, Math.floor((t - 0.4) * 30))));
+  const field = "absolute left-[67.5%] z-[2] flex h-[3.4%] w-[16%] items-center bg-white text-[1.55cqw] @[450px]:text-[.86cqw] font-medium text-slate-800";
   return (
-    <svg viewBox="0 0 90 90" className="h-full">
-      <ellipse cx="47" cy="81" rx="23" ry="4" fill="#421804" opacity=".1" />
-      <path d="m49 28 9-24" stroke="#49352b" strokeWidth="5" strokeLinecap="round" />
-      <path d="M20 23h50l-6 51q-1 9-38 0Z" fill={base} />
-      <path d="M20 23h50l-3 26Q55 41 46 49T23 45Z" fill={color} />
-      <path d="m27 28 5 42m32-41-5 43" stroke="white" strokeWidth="4" opacity=".3" />
-      <ellipse cx="45" cy="23" rx="26" ry="7" fill={color} stroke="#fff" strokeWidth="3" />
-      <path d="m28 22 7-3 6 4-9 2zm17-2 11-1 4 5-9 1Z" fill="white" opacity=".5" />
-      <circle cx="45" cy="50" r="12" fill="#fffaf0" />
-      <path d="M40 55q-4-12 11-11-1 14-11 11" fill={color} />
-    </svg>
+    <>
+      <motion.span className={`${field} top-[43.4%]`}>{username}</motion.span>
+      <motion.span className={`${field} top-[52.7%]`}>{password}</motion.span>
+    </>
   );
 }
 
-const order = drinks.slice(0, demoOrder.count);
-const orderTotal = order.reduce((sum, drink) => sum + drink.price, 0) - demoOrder.discount;
-const currency = new Intl.NumberFormat("vi-VN");
-const money = (value: number) => currency.format(value) + "đ";
+function DemoPointer({ index, progress }: { index: number; progress: MotionValue<number> }) {
+  const { target, firstTarget } = posSteps[index];
+  const [x, y] = target ?? [50, 50];
+  const [firstX, firstY] = firstTarget ?? [x, y];
+  const movement = firstTarget ? [0, 0.31, 0.46, 0.77] : [0, 0.74];
+  const pathX = firstTarget ? [firstX - 9, firstX, firstX, x] : [x - 9, x];
+  const pathY = firstTarget ? [firstY - 12, firstY, firstY, y] : [y - 12, y];
+  const moveX = useTransform(progress, movement, pathX.map(v => v + "%"));
+  const moveY = useTransform(progress, movement, pathY.map(v => v + "%"));
+  const opacity = useTransform(progress, [0, 0.16, 0.92, 1], [0, 1, 1, 0]);
+  const tap = useTransform(progress, firstTarget ? [0, 0.35, 0.39, 0.45, 0.82, 0.87, 0.96] : [0, 0.82, 0.87, 0.96],
+    firstTarget ? [0, 0, 1, 0, 0, 1, 0] : [0, 0, 1, 0]);
+  const scale = useTransform(tap, [0, 1], [1, 0.72]);
+  const pulse = useTransform(tap, [0, 1], [0.4, 1.3]);
 
-function Pointer({ delay }: { delay: number }) {
+  if (!target) return null;
   return (
-    <motion.span
-      layoutId="fosales-pointer"
-      transition={{ layout: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
-      className="pointer-events-none absolute top-1/2 left-1/2 z-10 size-[5cqw] @[480px]:size-[3.6cqw]"
-    >
-      <motion.span
-        animate={{ opacity: [0, 0.6, 0], scale: [0.35, 1, 1.6] }}
-        transition={{ delay, duration: 0.44 }}
-        className="absolute -top-1/2 -left-1/2 size-full rounded-full bg-orange-400"
-      />
-      <motion.span
-        animate={{ scale: [1, 0.74, 1] }}
-        transition={{ delay, duration: 0.32 }}
-        className="relative block size-full origin-top-left"
-      >
-        <MousePointer2 className="size-full fill-slate-900 text-white drop-shadow-md" />
-      </motion.span>
-    </motion.span>
+    <motion.div className="pointer-events-none absolute inset-0 z-10" style={{ x: moveX, y: moveY, opacity }}>
+      <motion.span className="absolute -top-[2.5cqw] -left-[2.5cqw] size-[5cqw] rounded-full border border-white bg-orange-500/60"
+        style={{ scale: pulse, opacity: tap }} />
+      <motion.div className="size-[3.5cqw] origin-top-left drop-shadow-md" style={{ scale }}>
+        <MousePointer2 className="size-full -translate-1/4 fill-slate-900 text-white" />
+      </motion.div>
+    </motion.div>
   );
 }
 
 export default function PosMockup() {
-  const { ref, step, paused, toggle, reducedMotion } = usePosDemo();
-  const { target, count, discount } = step;
-  const subtotal = order.slice(0, count).reduce((sum, drink) => sum + drink.price, 0);
-  const total = subtotal - discount;
-  const paid = target === "paid";
-  const cash = 200000;
-  const tapDelay = step.duration / 1000 - 0.2;
+  const { ref, index, step, compact, progress, paused, reducedMotion, selectStep, markLoaded, shouldLoad, firstAdded, toggle } = usePosDemo();
+  const [cx, cy, scale] = compact ? step.mobile : step.desktop;
+  const focusX = compact && step.firstTarget && !firstAdded && !reducedMotion ? step.firstTarget[0] : cx;
 
   return (
-    <div ref={ref} className="relative mx-auto w-full max-w-[760px] select-none rounded-[5%/8%] bg-white/65 p-[1.6%] shadow-[0_26px_70px_-25px_#c45c2560] ring-1 ring-white @container">
-      <figure role="img" aria-label="FoSales mô phỏng chọn ba món, giảm 10.000 đồng và thanh toán thành công 110.000 đồng"
-        className="relative overflow-hidden rounded-[4%/6%] bg-[#faf8f6] text-[2.9cqw] @[480px]:text-[1.8cqw] font-medium text-slate-800 ring-1 ring-orange-900/10">
-        <div className="flex items-center gap-[2cqw] border-b border-orange-100 bg-white px-[2cqw] py-[1.6cqw]">
-          <span className="flex items-center text-[3.6cqw] @[480px]:text-[2.5cqw] font-black tracking-tight text-[#D95100]">
-            <img src={logo} alt="" className="size-[5cqw] object-contain" />FoSales
-          </span>
-          <span className="flex flex-1 items-center gap-[1cqw] rounded-[1cqw] bg-slate-100 p-[1.25cqw] text-slate-500">
-            <Search className="size-[2cqw]" />Tìm theo tên, SKU hoặc mã vạch
-            <ScanBarcode className="ml-auto size-[2.5cqw]" /> F2
-          </span>
-          <span className="hidden items-center gap-[1cqw] @[480px]:flex"><span className="size-[1.2cqw] rounded-full bg-emerald-500" /> Quầy 01 <ChevronDown className="size-[2cqw]" /></span>
-        </div>
-        <div className="grid @[480px]:grid-cols-[1.5fr_1fr]">
-          <div className="p-[2cqw]">
-            <div className="mb-[2cqw] flex items-center gap-[2cqw]">
-              <span className="rounded-full bg-[#EC5F0A] px-[2cqw] py-[1cqw] text-white">Tất cả</span>
-              Cà phê <span>Trà trái cây</span> Latte <LayoutGrid className="ml-auto size-[2.5cqw]" />
-            </div>
-            <div className="grid grid-cols-3 gap-[1.3cqw] @max-[480px]:[&>*:nth-child(n+4)]:hidden">
-              {drinks.map((drink, index) => (
-                <div key={drink.name} className={`rounded-[1.6cqw] bg-white p-[.8cqw] shadow-sm motion-safe:transition motion-safe:duration-300 ${target === index ? "scale-[1.04] ring-2 ring-[#EC5F0A]" : ""}`}>
-                  <div className={`h-[18cqw] @[480px]:h-[14cqw] rounded-[1.1cqw] p-[.7cqw] ${drink.bg}`}><Drink {...drink} /></div>
-                  <div className="mt-[1cqw] px-[.4cqw] font-bold">{drink.name}</div>
-                  <div className="flex items-center justify-between px-[.4cqw] pb-[.6cqw] text-[#ce4e00]">
-                    {money(drink.price)}
-                    <span className="relative">
-                      {index < count
-                        ? <Check className="size-[3cqw] rounded-full bg-emerald-100 p-[.4cqw] text-emerald-700" />
-                        : <Plus className="size-[3cqw] rounded-full bg-orange-100 p-[.3cqw]" />}
-                      {target === index && <Pointer delay={tapDelay} />}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="flex flex-col border-l border-orange-100 bg-white p-[2cqw] @max-[480px]:px-[4cqw] @max-[480px]:pb-[4cqw]">
-            <div className="flex items-center gap-[2cqw] border-b border-slate-100 text-slate-500">
-              <span className="border-b-2 border-[#EC5F0A] py-[1.2cqw] font-bold text-[#CE4E00]">Hóa đơn 1</span>
-              Hóa đơn 2 <Plus className="ml-auto size-[2.5cqw]" />
-            </div>
-            <div className="my-[2cqw] flex items-center gap-[1cqw] rounded-[1cqw] bg-orange-50 p-[1.3cqw]">
-              <UserRound className="size-[2.4cqw] text-orange-600" /> Minh Anh <span className="ml-auto text-orange-800">Thành viên</span>
-            </div>
-            <div className="relative">
-              {order.map(({ name, price }, index) => (
-                <div key={name} className={`flex items-center gap-[1cqw] py-[1.2cqw] motion-safe:transition motion-safe:duration-300 ${index < count ? "" : "translate-x-3 opacity-0"}`}>
-                  <span className="rounded bg-slate-100 px-[.6cqw]">1×</span>{name}<strong className="ml-auto">{money(price)}</strong>
-                </div>
-              ))}
-              {!count && <span className="absolute inset-0 grid place-items-center text-slate-500">Chưa có sản phẩm</span>}
-            </div>
-            <div className="mt-auto space-y-[1.25cqw] border-t border-dashed border-slate-200 pt-[2cqw] tabular-nums">
-              <div className="flex justify-between">Tạm tính <span>{money(subtotal)}</span></div>
-              <div className="flex justify-between">Giảm giá
-                <span className="relative text-emerald-700">
-                  {discount ? "−" + money(discount) : "0đ"}
-                  {target === "discount" && <Pointer delay={tapDelay} />}
-                </span>
+    <figure ref={ref} aria-label="Mô phỏng bán hàng trên FoSales"
+      className="relative mx-auto w-full max-w-[760px] min-w-0 select-none rounded-[1.7rem] bg-white/85 p-2 shadow-[0_26px_70px_-25px_#c45c2560] ring-1 ring-white @container sm:p-3 sm:rounded-[2.25rem]">
+      <div className={`relative isolate overflow-hidden rounded-[1.25rem] bg-white ring-1 ring-orange-900/10 sm:rounded-[1.6rem] ${compact ? "aspect-[1.14]" : "aspect-[2.03]"}`}>
+        <div className="absolute top-1/2 left-1/2 aspect-[2.03] h-full -translate-1/2">
+          <motion.div className="relative size-full" initial={false}
+            animate={{ x: (50 - focusX) * scale + "%", y: (50 - cy) * scale + "%", scale }}
+            transition={{ duration: reducedMotion ? 0 : 0.72, ease }}>
+            {posSteps.map(({ src, label }, i) => shouldLoad(i) && (
+              <img key={src} src={src} alt={label} aria-hidden={index !== i}
+                draggable={false} decoding="async" fetchPriority={i === 0 ? "high" : "low"}
+                loading={i === 0 ? "eager" : "lazy"} onLoad={() => markLoaded(i)}
+                className={`absolute inset-0 size-full object-cover motion-safe:transition-opacity motion-safe:duration-300 ${i === index ? "z-[1] opacity-100" : "opacity-0 motion-safe:delay-300"}`} />
+            ))}
+            {index === 0 && !reducedMotion && <LoginFields progress={progress} />}
+            {step.firstTarget && firstAdded && (
+              <div className="absolute top-[29.4%] left-[16.2%] z-[2] h-[33.3%] w-[11.3%] rounded-[.6cqw] ring-1 ring-orange-400">
+                <span className="absolute top-[5%] right-[8%] grid size-[1.7cqw] place-items-center rounded-full bg-[#EC5F0A] text-[.9cqw] text-white">1</span>
               </div>
-              <div className="flex justify-between text-[3.5cqw] @[480px]:text-[2.3cqw] font-extrabold">
-                Tổng cộng
-                <motion.span key={total} initial={reducedMotion ? false : { y: 4, opacity: 0.5 }} animate={{ y: 0, opacity: 1 }} className="text-[#D95100]">
-                  {money(total)}
-                </motion.span>
-              </div>
-              <div className={`relative rounded-[1.25cqw] py-[1.6cqw] text-center @[480px]:text-[2cqw] font-bold text-white transition-colors ${count ? "bg-[#EC5F0A]" : "bg-slate-400"}`}>
-                Thanh toán (F9)
-                {target === "pay" && <Pointer delay={tapDelay} />}
-              </div>
-            </div>
-          </div>
+            )}
+            {!reducedMotion && <DemoPointer index={index} progress={progress} />}
+          </motion.div>
         </div>
-        <div aria-hidden="true" className={`absolute inset-0 z-20 grid place-items-center bg-slate-950/25 motion-safe:transition-opacity motion-safe:duration-300 ${paid ? "opacity-100" : "pointer-events-none opacity-0"}`}>
-          <div className={`w-[76%] rounded-[4cqw] bg-white p-[5cqw] text-center shadow-xl motion-safe:transition-transform motion-safe:duration-300 @[480px]:w-[53%] ${paid ? "" : "scale-95"}`}>
-            <Check className="mx-auto mb-[2cqw] size-[10cqw] rounded-full bg-emerald-100 p-[2cqw] text-emerald-700" />
-            <p className="text-[4cqw] font-bold @[480px]:text-[3cqw]">Thanh toán thành công</p>
-            <strong className="text-[6cqw] text-emerald-700 @[480px]:text-[4cqw]">{money(orderTotal)}</strong>
-            <div className="mt-[2cqw] border-t border-dashed border-slate-200 pt-[2cqw] text-slate-600">Tiền mặt {money(cash)} · Trả lại {money(cash - orderTotal)}</div>
-          </div>
-        </div>
-      </figure>
-      <div aria-hidden="true" className="absolute -bottom-[4%] left-[6%] hidden items-center @[480px]:flex gap-[1.4cqw] rounded-[2cqw] bg-white px-[2cqw] py-[1.5cqw] text-[2cqw] font-bold shadow-lg">
-        <Check className="size-[3.6cqw] rounded-full bg-emerald-500 p-[.6cqw] text-white" /> {paid ? "Đã thanh toán" : count ? "Đã lưu nháp" : "Hóa đơn mới"}
       </div>
-      {!reducedMotion && (
-        <button type="button" onClick={toggle} aria-label={paused ? "Tiếp tục mô phỏng" : "Tạm dừng mô phỏng"}
-          className="absolute -right-1 -bottom-4 z-30 grid size-10 cursor-pointer place-items-center rounded-full bg-white text-orange-800 shadow-md ring-1 ring-orange-100 hover:bg-orange-50">
-          {paused ? <Play size={17} /> : <Pause size={17} />}
-        </button>
-      )}
-    </div>
+      <figcaption className="px-1 pt-3 pb-1 sm:px-3">
+        <div aria-hidden="true" className="flex gap-1.5">
+          {posSteps.map(({ src }, i) => (
+            <span key={src} className="h-1 flex-1 overflow-hidden rounded-full bg-orange-100">
+              <motion.span className="block size-full origin-left bg-[#EC5F0A]"
+                style={{ scaleX: i === index && !reducedMotion ? progress : Number(i <= index) }} />
+            </span>
+          ))}
+        </div>
+        <div className="mt-2 flex items-center gap-1">
+          <div className="mr-auto min-w-0 pl-1">
+            <p className="text-[10px] font-bold tracking-widest text-orange-700 uppercase">Bước {index + 1} / {posSteps.length}</p>
+            <p className="text-sm leading-5 font-bold text-slate-900 @max-[445px]:min-h-10 sm:text-base">{step.label}</p>
+          </div>
+          <button type="button" className={control} onClick={() => selectStep(index - 1)} aria-label="Bước trước">
+            <ChevronLeft size={19} />
+          </button>
+          {!reducedMotion && (
+            <button type="button" className={`${control} bg-orange-100 hover:bg-orange-200`} onClick={toggle}
+              aria-label={paused ? "Tiếp tục mô phỏng" : "Tạm dừng mô phỏng"}>
+              {paused ? <Play size={17} /> : <Pause size={17} />}
+            </button>
+          )}
+          <button type="button" className={control} onClick={() => selectStep(index + 1)} aria-label="Bước tiếp theo">
+            <ChevronRight size={19} />
+          </button>
+        </div>
+      </figcaption>
+    </figure>
   );
 }
