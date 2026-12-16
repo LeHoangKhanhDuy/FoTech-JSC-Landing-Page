@@ -17,7 +17,7 @@ const FOOTER_SECTIONS: FooterSection[] = [
   {
     title: "Công ty",
     links: [
-      { label: "Về FoTech", href: "/#why-trust" },
+      { label: "Về FoTech Solutions", href: "/#why-trust" },
       // {
       //   label: "Tuyển dụng",
       //   href: "mailto:contact@fotech.solutions?subject=Ung%20tuyen%20FoTech",
@@ -28,25 +28,23 @@ const FOOTER_SECTIONS: FooterSection[] = [
   {
     title: "Liên hệ",
     links: [
-      // { label: "Hotline: 1900 xxxx" }, 
-      { label: "Email: contact@fotech.solutions", href: "mailto:contact@fotech.solutions" },
+      // { label: "Hotline: 1900 xxxx" },
+      {
+        label: "Email: contact@fotech.solutions",
+        href: "mailto:contact@fotech.solutions",
+      },
       { label: "Địa chỉ: TP. Hồ Chí Minh", href: "/#contact" },
     ],
   },
   {
     title: "Sản phẩm",
     links: [
-      { label: "Bảng giá thiết kế", to: "/app/webdesign" },
+      { label: "Thiết kế website", to: "/app/webdesign" },
       { label: "FoHRM (Quản trị Nhân sự)", to: "/app/fohrm" },
-      {
-        label: "Troo.vn (Tìm & Quản lý Trọ)",
-        href: "/?service=troovn#solutions",
-      },
       {
         label: "FoMed (Quản lý Phòng khám)",
         to: "/app/fomed",
       },
-      { label: "FoCode (Sàn TMĐT)", href: "/?service=focode#solutions" },
     ],
   },
   {
@@ -76,7 +74,7 @@ export default function CorporateFooter() {
             <div className="lg:col-span-4 space-y-5">
               <p className="max-w-sm text-sm leading-relaxed text-blue-50">
                 <strong className="text-white font-extrabold text-lg uppercase">
-                  FoTech
+                  FoTech Solutions
                 </strong>{" "}
                 là giải pháp chuyển đổi số B2B hiện đại & trực quan giúp tối ưu
                 vận hành doanh nghiệp.
@@ -161,15 +159,15 @@ export default function CorporateFooter() {
           </div>
 
           <div className="flex flex-col items-center justify-between gap-4 border-t border-white/20 py-6 text-xs text-blue-100/90 sm:flex-row">
-            <p>© {new Date().getFullYear()} FoTech. All rights reserved.</p>
+            <p>
+              © {new Date().getFullYear()} FoTech Solutions. All rights
+              reserved.
+            </p>
 
             <div className="flex items-center gap-6 font-medium text-blue-100/90">
               {["Bảo mật", "Điều khoản dịch vụ", "Chính sách bảo mật"].map(
                 (text, i) => (
-                  <span
-                    key={i}
-                    className="text-blue-100/70"
-                  >
+                  <span key={i} className="text-blue-100/70">
                     {text}
                   </span>
                 ),

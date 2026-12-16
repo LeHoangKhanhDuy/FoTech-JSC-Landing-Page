@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import FoMedLogo from "@/assets/fomed/FoMed_Logo.png";
+import FoMedLogo from "@/assets/fomed/FoMed_Logo.webp";
 
 const STORAGE_KEY = "fotech_splash_seen";
 const DURATION_MS = 3000;
