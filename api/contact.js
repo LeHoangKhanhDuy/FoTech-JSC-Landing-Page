@@ -1,3 +1,3 @@
-import handleContactRequest from "@/services/contact";
+import handleContactRequest from "../src/services/contact.js";
 
 export default handleContactRequest;
