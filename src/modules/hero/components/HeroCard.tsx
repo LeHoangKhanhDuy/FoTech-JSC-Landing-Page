@@ -24,13 +24,13 @@ export default function HeroCard() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen w-full flex-col justify-between items-center overflow-hidden pt-20 pb-6 bg-white text-slate-900 text-center"
+      className="relative flex min-h-screen w-full flex-col justify-between items-center overflow-hidden pt-20 pb-6 bg-white text-slate-900 text-center transition-colors duration-300 dark:bg-[#020817] dark:text-slate-200"
     >
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
         <img
           src={backgroundHero}
           alt=""
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-center transition-opacity duration-300 dark:opacity-[0.06]"
           aria-hidden="true"
           fetchPriority="high"
           decoding="async"
@@ -41,7 +41,6 @@ export default function HeroCard() {
         <LightRays
           raysOrigin="top-center"
           raysColor="#2563eb"
-          lightMode={true}
           raysSpeed={1.2}
           lightSpread={0.8}
           rayLength={3.5}

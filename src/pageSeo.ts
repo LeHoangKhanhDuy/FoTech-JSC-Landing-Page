@@ -57,7 +57,7 @@ export const pageSeo: Record<string, PageSeo> = {
   "/": {
     title: "FoTech Solutions | Phần mềm quản lý và thiết kế website",
     canonical: origin + "/",
-    description: "Khám phá FoHRM quản trị nhân sự, FoMed quản lý phòng khám, FoSales bán hàng tại quầy và dịch vụ thiết kế website theo yêu cầu của FoTech Solutions.",
+    description: "FoTech Solutions cung cấp phần mềm quản lý nhân sự FoHRM, quản lý phòng khám FoMed, bán hàng POS FoSales và dịch vụ thiết kế website cho doanh nghiệp Việt Nam.",
     keywords: "FoTech Solutions, FoHRM, FoMed, FoSales, phần mềm quản lý doanh nghiệp, thiết kế website",
     ogImage: origin + "/fotech-og-image.png",
     ogImageAlt: "FoTech Solutions – Hệ sinh thái giải pháp công nghệ",
@@ -69,6 +69,16 @@ export const pageSeo: Record<string, PageSeo> = {
       url: origin + "/",
       isPartOf: { "@id": origin + "/#website" },
       about: publisher,
+      mainEntity: {
+        "@type": "ItemList",
+        name: "Sản phẩm và dịch vụ của FoTech Solutions",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "FoHRM – Quản trị nhân sự", url: origin + "/app/fohrm" },
+          { "@type": "ListItem", position: 2, name: "FoMed – Quản lý phòng khám", url: origin + "/app/fomed" },
+          { "@type": "ListItem", position: 3, name: "FoSales – Bán hàng tại quầy", url: origin + "/app/fosales" },
+          { "@type": "ListItem", position: 4, name: "Thiết kế website", url: origin + "/app/webdesign" },
+        ],
+      },
       inLanguage: "vi-VN",
     },
   },

@@ -16,7 +16,11 @@ export default function SplashScreen() {
     if (params.get("splash") === "1" || params.get("splash") === "true") {
       return true;
     }
-    return !sessionStorage.getItem(STORAGE_KEY);
+    try {
+      return !sessionStorage.getItem(STORAGE_KEY);
+    } catch {
+      return false;
+    }
   });
 
   const [isFadingOut, setIsFadingOut] = useState(false);
