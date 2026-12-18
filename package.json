@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build:demos": "node scripts/build-demos.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "predev": "npm run build:demos",
     "prebuild": "node --test tests/contact.test.js && npm run build:demos",
     "dev": "vite --host 0.0.0.0",

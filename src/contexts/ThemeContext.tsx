@@ -1,6 +1,15 @@
-import React, { useEffect, useLayoutEffect, useState, useCallback, useMemo } from 'react';
+import React, { useLayoutEffect, useState, useCallback, useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ThemeContext, type Theme } from '@/contexts/theme-context';
+
+function readTheme(key: string, fallback: Theme): Theme {
+  try {
+    const value = localStorage.getItem(key);
+    return value === 'light' || value === 'dark' ? value : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const location = useLocation();
@@ -8,40 +17,27 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const isFoMed = location.pathname.startsWith('/app/fomed');
   const isFoSales = location.pathname.startsWith('/app/fosales');
   const isLightOnly = isFoMed || isFoSales || /^\/(?:app\/)?webdesign\/?$/i.test(location.pathname);
-  const [fotechTheme, setFoTechTheme] = useState<Theme>(() => {
-    if (typeof window !== 'undefined') {
-      const stored =
-        localStorage.getItem('fotech-theme') || localStorage.getItem('fotalent-theme');
-      return stored === 'dark' ? 'dark' : 'light';
-    }
-    return 'light';
-  });
-
-  const [fohrmTheme, setFoHRMTheme] = useState<Theme>('dark');
-  useEffect(() => {
-    try {
-      localStorage.removeItem('fohrm-theme');
-      localStorage.removeItem('fomed-theme');
-    } catch {
-      // Ignore storage errors
-    }
-  }, []);
+  const [fotechTheme, setFoTechTheme] = useState(() =>
+    readTheme('fotech-theme', readTheme('fotalent-theme', 'light'))
+  );
+  const [fohrmTheme, setFoHRMTheme] = useState(() => readTheme('fohrm-theme', 'dark'));
 
   const theme = isFoHRM ? fohrmTheme : isLightOnly ? 'light' : fotechTheme;
 
   useLayoutEffect(() => {
     const root = document.documentElement;
     root.dataset.product = isFoSales ? 'fosales' : isFoMed ? 'fomed' : isFoHRM ? 'fohrm' : 'fotech';
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    root.style.colorScheme = theme;
+    root.classList.toggle('dark', theme === 'dark');
+    root.style.colorScheme = `only ${theme}`;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      'content', theme === 'dark' ? '#020817' : '#ffffff'
+    );
 
-    if (!isFoHRM && !isLightOnly) {
-      localStorage.setItem('fotech-theme', theme);
-      localStorage.setItem('fotalent-theme', theme);
+    if (isLightOnly) return;
+    try {
+      localStorage.setItem(isFoHRM ? 'fohrm-theme' : 'fotech-theme', theme);
+    } catch {
+      // The in-memory preference still works when browser storage is blocked.
     }
   }, [theme, isFoHRM, isFoMed, isFoSales, isLightOnly]);
 

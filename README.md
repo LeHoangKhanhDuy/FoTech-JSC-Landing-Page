@@ -122,13 +122,15 @@ Không đặt API key trong mã frontend, không commit `.env`/`.env.local`, và
 
 ## SEO và chia sẻ liên kết
 
-- Metadata chung của trang chủ nằm trong `index.html` và `CorporateHomePage.tsx`.
-- Mỗi trang sản phẩm khai báo title, description, keywords, canonical URL, Open Graph image và structured data trong page component.
-- Plugin `route-specific-social-metadata` của Vite tạo `dist/app/fohrm.html` và `dist/app/fomed.html` khi build để crawler đọc được metadata riêng ngay trong HTML.
-- Ảnh preview mạng xã hội hiện nằm trong `public/fotech-og-image.png`, `public/fohrm-og-image.png` và `public/fomed-og-image.png`.
-- `public/robots.txt` và `public/sitemap.xml` khai báo cho crawler.
+- `index.html` chứa thông tin chung. Metadata riêng của từng URL nằm trong `src/pageSeo.ts` và `src/modules/fosales/data/seo.ts`.
+- Plugin `scripts/page-html.ts` tạo HTML riêng cho trang chủ và bốn trang sản phẩm. Khi chuyển trang, React cập nhật thẻ SEO từ cùng nguồn dữ liệu.
+- `public/robots.txt` trỏ đến `public/sitemap.xml`. Chỉ cập nhật `lastmod` khi nội dung của URL tương ứng thay đổi đáng kể.
 
-Khi cập nhật metadata hoặc OG image, giữ URL canonical và ảnh preview đồng nhất giữa page component, `vite.config.ts`, `index.html` và sitemap khi các tệp đó có khai báo cùng trang.
+### Thông báo thay đổi cho Bing
+
+Sau khi deploy production, chạy `npm run indexnow` để thông báo thay đổi của trang chủ. Với các trang khác, chỉ định các đường dẫn vừa cập nhật, ví dụ `npm run indexnow -- /app/fohrm /app/fosales`. Thêm `--dry-run` sau dấu `--` để kiểm tra danh sách mà không gửi.
+
+Lệnh kiểm tra tệp xác minh công khai `public/indexnow-key.txt` trước khi gửi. Build không tự gửi URL. Kiểm tra trạng thái lập chỉ mục qua URL Inspection trong [Bing Webmaster Tools](https://www.bing.com/webmasters/).
 
 ## Build và triển khai
 
@@ -138,7 +140,7 @@ Tạo bản production:
 npm run build
 ```
 
-Vite tạo tài nguyên trong `dist/`, đồng thời sinh HTML riêng cho FoHRM và FoMed. `vercel.json` chuyển các domain `fotech.vn` và `www.fotech.vn` sang `www.fotech.solutions`, phục vụ các trang sản phẩm qua rewrites và gửi các đường dẫn còn lại về ứng dụng SPA.
+Vite tạo tài nguyên trong `dist/`. `vercel.json` chuyển các domain `fotech.vn` và `www.fotech.vn` sang `www.fotech.solutions` và phục vụ các trang sản phẩm qua rewrites.
 
 Triển khai trên Vercel:
 
